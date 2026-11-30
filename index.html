@@ -645,6 +645,10 @@ a.lnk,.lnk{color:#1a0dab;cursor:pointer;text-decoration:none}
 .bm .sub{color:#9fb3d1}.wab .sub{color:#aebac1}.igm.o .sub{color:#e6f0ff;opacity:.85}.stm .sub{color:#666}.lkhint .sub{color:#fff3cf}
 .trbox{margin-top:18px;padding:12px 14px;border-left:3px solid #0a84ff;background:rgba(10,132,255,.08);white-space:pre-wrap;font:13px/1.55 var(--sys);color:inherit;opacity:.9;border-radius:4px}.trbox b{display:block;font-size:11px;letter-spacing:.08em;margin-bottom:6px;color:#0a84ff}
 .pd .trbox{color:#333}.ivsub{color:#ffd88a!important}
+.pola.q1,.pola.q2,.pola.q3,.pola.q4,.pola.q5,.pola.q6,.pola.q7,.pola.q8{width:17%;padding:5px 5px 18px}
+.q1{left:2%;top:1%;transform:rotate(-7deg)}.q2{left:1%;top:34%;transform:rotate(4deg)}.q3{left:3%;bottom:3%;transform:rotate(-4deg)}
+.q4{right:2%;top:1%;transform:rotate(6deg)}.q5{right:1%;top:34%;transform:rotate(-5deg)}.q6{right:3%;bottom:3%;transform:rotate(5deg)}
+.q7{left:23%;bottom:-6%;transform:rotate(-3deg)}.q8{right:23%;bottom:-7%;transform:rotate(3deg)}
 </style></head><body>
 <div id="boot"></div><div id="screen"></div><div id="countdown"></div><div id="rsbar"></div><div id="ending"></div>
 <script>{
@@ -2347,7 +2351,7 @@ function boot(){const b=$("#boot");b.className="menu";S.mode="detective";
  <div class="mwrap"><div class="mleft">
   <div class="mstamp">MOSSOS D'ESQUADRA · EXP. 2611/VCB</div>
   <h1 class="mtitle">ALBA<br><span>NO CONTESTA</span></h1>
-  <p class="msub">Una estudiante de fotografía lleva seis días desaparecida.<br>Tienes su portátil, siete diligencias por cerrar<br>y una sargento que ya falló una vez.</p>
+  <p class="msub">Una estudiante de fotografía lleva seis días desaparecida.<br>Ocho sospechosos, nueve capítulos, un portátil<br>y una sargento que ya falló una vez.</p>
   <nav class="mnav">
    ${loadSave()?`<button data-m="cont"><i>▶</i>Continuar · <b>Cap. ${loadSave().ch||1} · diligencia ${(loadSave().step||0)+1}</b></button>`:""}
    <button data-m="new"><i>01</i>Nueva investigación</button>
@@ -2358,12 +2362,11 @@ function boot(){const b=$("#boot");b.className="menu";S.mode="detective";
    <button data-m="fs"><i>06</i>Pantalla completa</button>
    <button data-m="cred"><i>07</i>Créditos</button>
   </nav>
-  <div class="mfoot">≈ 90–120 min · Mejor con auriculares · Todas las pistas están en el portátil</div>
+  <div class="mfoot">≈ 2–3 h · Se guarda solo · Mejor con auriculares · Todas las pistas están en el portátil</div>
  </div>
- <div class="mboard"><svg class="mstr" viewBox="0 0 600 560"><path d="M300 250 L110 90 M300 250 L500 80 M300 250 L95 455 M300 250 L505 470 M110 90 L500 80" stroke="#c0281e" stroke-width="2.2" fill="none" opacity=".85"/></svg>
+ <div class="mboard"><svg class="mstr" viewBox="0 0 600 560"><path d="M300 250 L65 60 M300 250 L60 250 M300 250 L70 470 M300 250 L535 60 M300 250 L540 250 M300 250 L530 470 M300 250 L190 520 M300 250 L410 525 M190 520 L410 525 M65 60 L535 60" stroke="#c0281e" stroke-width="2" fill="none" opacity=".85"/></svg>
   <div class="poster"><div class="ptop">DESAPAREGUDA</div><img src="${IMG("01_alba")}"><b>ALBA SERRA PUIG</b><small>19 anys · vista per última vegada<br>divendres 20/11/2026 · Vallcorba</small><div class="pbot">Si tens informació truca al 112</div></div>
-  ${[["03_pol","Pol","p1"],["02_iker","Iker","p2"],["05_montse","Montse","p3"],["04_sergi","Sergi","p4"]].map(([im,n,c])=>`<div class="pola ${c}"><img src="${IMG(im)}"><span>${n} ?</span><i class="pin"></i></div>`).join("")}
-  <div class="pola p5"><img src="${IMG("06_nuria")}"><span>Núria · 2024</span><i class="pin"></i></div>
+  ${[["03_pol","Pol ?","q1"],["02_iker","Iker ?","q2"],["55_jordi_pujol","Pujol ?","q3"],["04_sergi","Sergi ?","q4"],["59_eric","Èric ?","q5"],["05_montse","Montse ?","q6"],["57_rosa","Rosa ?","q7"],["06_nuria","Núria · 2024","q8"]].map(([im,n,c])=>`<div class="pola ${c}"><img src="${IMG(im)}"><span>${n}</span><i class="pin"></i></div>`).join("")}
  </div></div><div class="mmodal" data-modal></div>`;
  let k=0;setInterval(()=>{const s=$$(".mslide",b);if(!s.length)return;s[k].classList.remove("on");k=(k+1)%s.length;s[k].classList.add("on")},6500);
  let audioOn=false;const wake=()=>{if(!audioOn){audioOn=true;SND.init();SND.startMusic(1)}};
@@ -2374,7 +2377,7 @@ function boot(){const b=$("#boot");b.className="menu";S.mode="detective";
  const menu=a=>{
   if(a==="new"){clearSave();return startGame()}
   if(a==="cont")return startGame(loadSave());
-  if(a==="how")return modal(`<h2>Cómo se juega</h2><ol><li><b>Abre el portátil de Alba.</b> Fotos, WhatsApp, correo, notas, archivos y navegador: todo es una pista… o no.</li><li><b>La sargento Vidal</b> te habla por el chat de la derecha.</li><li><b>El Expediente</b> (icono azul del Dock) te marca la <b>diligencia en curso</b>: una cosa a la vez. Puedes contestar allí o en el chat.</li><li>Siete capítulos. Declaraciones, informes, registros… <b>todos mienten en algo</b>, y nadie es lo que parece hasta el final.</li><li>Busca de verdad: notificaciones antiguas, copias de seguridad, redes Wi-Fi, mensajes borrados, contraseñas escondidas en notas.</li><li><b>Interrogatorios:</b> elige qué prueba enseñar. Si aciertas, confiesan.</li><li><b>Revela las fotos:</b> exposición, contraste, niveles, canales, invertir… y la lupa. Hay cosas que solo se ven así.</li><li><b>📎 Enviar a Vidal</b> cualquier foto que te parezca importante.</li><li>Al final, rellena la <b>hoja del juez</b>. Hay varios finales.</li></ol>`);
+  if(a==="how")return modal(`<h2>Cómo se juega</h2><ol><li><b>Abre el portátil de Alba.</b> Fotos, WhatsApp, correo, notas, archivos y navegador: todo es una pista… o no.</li><li><b>La sargento Vidal</b> te habla por el chat de la derecha.</li><li><b>El Expediente</b> (icono azul del Dock) te marca la <b>diligencia en curso</b>: una cosa a la vez. Puedes contestar allí o en el chat.</li><li>Nueve capítulos y ocho sospechosos. Declaraciones, informes, registros… <b>todos mienten en algo</b>, y nadie es lo que parece hasta el final.</li><li>Busca de verdad: notificaciones antiguas, copias de seguridad, redes Wi-Fi, mensajes borrados, contraseñas escondidas en notas.</li><li><b>Interrogatorios:</b> elige la frase que miente y la prueba que la contradice. ¡Contradicción!</li><li>La partida <b>se guarda sola</b>: usa «Continuar» en el menú.</li><li>Los mensajes de Alba están en catalán; los <b>subtítulos</b> en castellano se activan en el menú.</li><li><b>Revela las fotos:</b> exposición, contraste, niveles, canales, invertir… y la lupa. Hay cosas que solo se ven así.</li><li><b>📎 Enviar a Vidal</b> cualquier foto que te parezca importante.</li><li>Al final, rellena la <b>hoja del juez</b>. Hay varios finales.</li></ol>`);
   if(a==="mode"){const ks=Object.keys(MODES);S.mode=ks[(ks.indexOf(S.mode)+1)%ks.length];$("[data-mode]",b).textContent=MODES[S.mode][0];return modal(`<h2>${MODES[S.mode][0]}</h2><p>${MODES[S.mode][1]}</p><p class="mmut">Pulsa otra vez para cambiar.</p>`)}
   if(a==="sub"){S.subs=S.subs===false;$("[data-sub]",b).textContent=S.subs===false?"No":"Sí";return modal(`<h2>Subtítulos</h2><p>Los WhatsApp, notas, correos e Instagram de Alba están en catalán, como en la vida real. Con los subtítulos activados verás la traducción al castellano debajo de cada mensaje, nota, documento e imagen con texto.</p><p class="mmut">Ahora mismo: <b>${S.subs===false?"desactivados":"activados"}</b>.</p>`)}
   if(a==="snd"){const mu=SND.toggleMute();$("[data-snd]",b).textContent=mu?"No":"Sí";return}
