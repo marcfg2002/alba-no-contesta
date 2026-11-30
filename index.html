@@ -653,6 +653,12 @@ a.lnk,.lnk{color:#1a0dab;cursor:pointer;text-decoration:none}
 .mch button:hover{border-color:#ff453a;background:rgba(255,69,58,.08)}.mch button.on{border-color:#ff453a;background:rgba(255,69,58,.16)}.mch button b{display:block;font-size:17px;margin-bottom:3px}.mch button.on b::after{content:"  ✓";color:#ff453a}.mch button span{font-size:13px;opacity:.75}
 .mbox .mch button{color:#1a1a1a;background:#fff;border:1px solid rgba(0,0,0,.18);font-family:var(--sys)}.mbox .mch button span{opacity:.65;color:#333}
 .mbox .mch button:hover{border-color:#d92b1f;background:#fff5f4}.mbox .mch button.on{border-color:#d92b1f;background:#ffe9e7;box-shadow:0 0 0 2px #d92b1f33}.mbox .mch button.on b::after{color:#d92b1f}
+.mboard{aspect-ratio:600/640}
+.poster{top:13%!important;left:30%!important;width:40%!important}
+.q1{left:1%;top:3%;bottom:auto;right:auto;transform:rotate(-5deg)}.q2{left:0%;top:36%;bottom:auto;right:auto;transform:rotate(3deg)}.q3{left:2%;top:69%;bottom:auto;right:auto;transform:rotate(-3deg)}
+.q4{right:1%;top:3%;bottom:auto;left:auto;transform:rotate(5deg)}.q5{right:0%;top:36%;bottom:auto;left:auto;transform:rotate(-3deg)}.q6{right:2%;top:69%;bottom:auto;left:auto;transform:rotate(4deg)}
+.q7{left:29%;top:80%;bottom:auto;right:auto;transform:rotate(-2deg)}.q8{right:29%;top:80%;bottom:auto;left:auto;transform:rotate(2deg)}
+.pola .pin{z-index:3}
 </style></head><body>
 <div id="boot"></div><div id="screen"></div><div id="countdown"></div><div id="rsbar"></div><div id="ending"></div>
 <script>{
@@ -2366,12 +2372,17 @@ function boot(){const b=$("#boot");b.className="menu";S.mode="detective";
    <button data-m="fs"><i>06</i>Pantalla completa</button>
    <button data-m="cred"><i>07</i>Créditos</button>
   </nav>
-  <div class="mfoot">≈ 2–3 h · Se guarda solo · Mejor con auriculares · Todas las pistas están en el portátil</div>
+  <div class="mfoot">≈ 2–3 h · Se guarda solo · Mejor con auriculares</div>
  </div>
- <div class="mboard"><svg class="mstr" viewBox="0 0 600 560"><path d="M300 250 L65 60 M300 250 L60 250 M300 250 L70 470 M300 250 L535 60 M300 250 L540 250 M300 250 L530 470 M300 250 L190 520 M300 250 L410 525 M190 520 L410 525 M65 60 L535 60" stroke="#c0281e" stroke-width="2" fill="none" opacity=".85"/></svg>
+ <div class="mboard"><svg class="mstr"></svg>
   <div class="poster"><div class="ptop">DESAPAREGUDA</div><img src="${IMG("01_alba")}"><b>ALBA SERRA PUIG</b><small>19 anys · vista per última vegada<br>divendres 20/11/2026 · Vallcorba</small><div class="pbot">Si tens informació truca al 112</div></div>
   ${[["03_pol","Pol ?","q1"],["02_iker","Iker ?","q2"],["55_jordi_pujol","Pujol ?","q3"],["04_sergi","Sergi ?","q4"],["59_eric","Èric ?","q5"],["05_montse","Montse ?","q6"],["57_rosa","Rosa ?","q7"],["06_nuria","Núria · 2024","q8"]].map(([im,n,c])=>`<div class="pola ${c}"><img src="${IMG(im)}"><span>${n}</span><i class="pin"></i></div>`).join("")}
  </div></div><div class="mmodal" data-modal></div>`;
+ const strings=()=>{const bd=$(".mboard",b),sv=$(".mstr",b);if(!bd||!sv||!bd.offsetWidth)return;const R=bd.getBoundingClientRect();const pc=el=>{const r=el.getBoundingClientRect();return [r.left+r.width/2-R.left,r.top+r.height/2-R.top]};
+  const P=$(".poster",b).getBoundingClientRect();const cx=P.left+P.width/2-R.left,cy=P.top+P.height*.42-R.top;const pins=Object.fromEntries($$(".pola",b).map(p=>[p.className.match(/q\d/)[0],pc($(".pin",p))]));
+  const L=Object.values(pins).map(([x,y])=>`M${x} ${y}L${cx} ${cy}`);L.push(`M${pins.q7[0]} ${pins.q7[1]}L${pins.q8[0]} ${pins.q8[1]}`);
+  sv.setAttribute("viewBox",`0 0 ${R.width} ${R.height}`);sv.innerHTML=`<path d="${L.join("")}" stroke="#c0281e" stroke-width="2" fill="none" opacity=".85"/>`};
+ setTimeout(strings,60);setTimeout(strings,600);addEventListener("resize",strings);
  let k=0;setInterval(()=>{const s=$$(".mslide",b);if(!s.length)return;s[k].classList.remove("on");k=(k+1)%s.length;s[k].classList.add("on")},6500);
  let audioOn=false;const wake=()=>{if(!audioOn){audioOn=true;SND.init();SND.startMusic(1)}};
  $$(".mnav button",b).forEach(x=>{x.onmouseenter=()=>{if(audioOn)SND.fx.tick()};x.onclick=()=>{wake();SND.fx.click();menu(x.dataset.m)}});
