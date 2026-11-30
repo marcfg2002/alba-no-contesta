@@ -649,6 +649,10 @@ a.lnk,.lnk{color:#1a0dab;cursor:pointer;text-decoration:none}
 .q1{left:2%;top:1%;transform:rotate(-7deg)}.q2{left:1%;top:34%;transform:rotate(4deg)}.q3{left:3%;bottom:3%;transform:rotate(-4deg)}
 .q4{right:2%;top:1%;transform:rotate(6deg)}.q5{right:1%;top:34%;transform:rotate(-5deg)}.q6{right:3%;bottom:3%;transform:rotate(5deg)}
 .q7{left:23%;bottom:-6%;transform:rotate(-3deg)}.q8{right:23%;bottom:-7%;transform:rotate(3deg)}
+.mch{display:flex;flex-direction:column;gap:10px;margin:16px 0 6px}.mch button{text-align:left;padding:14px 16px;border:1px solid rgba(255,255,255,.15);border-radius:10px;background:rgba(255,255,255,.04);color:#eee;cursor:pointer;font:inherit;transition:.15s}
+.mch button:hover{border-color:#ff453a;background:rgba(255,69,58,.08)}.mch button.on{border-color:#ff453a;background:rgba(255,69,58,.16)}.mch button b{display:block;font-size:17px;margin-bottom:3px}.mch button.on b::after{content:"  ✓";color:#ff453a}.mch button span{font-size:13px;opacity:.75}
+.mbox .mch button{color:#1a1a1a;background:#fff;border:1px solid rgba(0,0,0,.18);font-family:var(--sys)}.mbox .mch button span{opacity:.65;color:#333}
+.mbox .mch button:hover{border-color:#d92b1f;background:#fff5f4}.mbox .mch button.on{border-color:#d92b1f;background:#ffe9e7;box-shadow:0 0 0 2px #d92b1f33}.mbox .mch button.on b::after{color:#d92b1f}
 </style></head><body>
 <div id="boot"></div><div id="screen"></div><div id="countdown"></div><div id="rsbar"></div><div id="ending"></div>
 <script>{
@@ -1394,7 +1398,7 @@ const SND = (()=>{
  };
  const stopVM=()=>{if(!vm)return;vm.nodes.forEach(n=>{try{n.stop()}catch(e){}});try{vm.out.disconnect()}catch(e){};if(vm.speech&&window.speechSynthesis)speechSynthesis.cancel();vm=null};
  const bg=kind=>{init();if(!ac||muted)return()=>{};const n=ac.createBufferSource();n.buffer=noiseBuf;n.loop=true;const f=ac.createBiquadFilter();f.type="lowpass";f.frequency.value=kind==="wind"?520:260;const g=ac.createGain();g.gain.value=kind==="wind"?.32:.05;n.connect(f);f.connect(g);g.connect(sfxG);n.start(0,Math.random());const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=.23;lg.gain.value=kind==="wind"?.14:.01;l.connect(lg);lg.connect(g.gain);l.start();return()=>{try{g.gain.linearRampToValueAtTime(0,t()+.4);setTimeout(()=>{try{n.stop();l.stop()}catch(e){}},500)}catch(e){}}};
- return {bg,init,fx:new Proxy(fx,{get:(o,k)=>(...a)=>{if(!ac||muted)return;try{o[k](...a)}catch(e){}}}),startMusic,stopMusic,playVM,stopVM,
+ return {get muted(){return muted},bg,init,fx:new Proxy(fx,{get:(o,k)=>(...a)=>{if(!ac||muted)return;try{o[k](...a)}catch(e){}}}),startMusic,stopMusic,playVM,stopVM,
   toggleMute(){muted=!muted;if(ac){musG.gain.linearRampToValueAtTime(muted?0:(musicMode===2?.9:.7),t()+.4)}if(muted)stopVM();return muted},get muted(){return muted},get mode(){return musicMode}};
 })();
 
@@ -2373,14 +2377,15 @@ function boot(){const b=$("#boot");b.className="menu";S.mode="detective";
  $$(".mnav button",b).forEach(x=>{x.onmouseenter=()=>{if(audioOn)SND.fx.tick()};x.onclick=()=>{wake();SND.fx.click();menu(x.dataset.m)}});
  b.addEventListener("pointerdown",wake,{once:true});
  const modal=(html)=>{const md=$("[data-modal]",b);md.innerHTML=`<div class="mbox">${html}<button class="mclose">Cerrar</button></div>`;md.classList.add("on");$(".mclose",md).onclick=()=>md.classList.remove("on");md.onclick=e=>{if(e.target===md)md.classList.remove("on")}};
+ const choose=(title,desc,opts,set)=>{modal(`<h2>${title}</h2><p class="mmut">${desc}</p><div class="mch">${opts.map(o=>`<button data-ch="${o.k}" class="${o.on?"on":""}"><b>${o.n}</b><span>${o.d}</span></button>`).join("")}</div>`);$$("[data-ch]",b).forEach(x=>x.onclick=()=>{SND.fx.click();set(x.dataset.ch);$$("[data-ch]",b).forEach(y=>y.classList.toggle("on",y===x));setTimeout(()=>$("[data-modal]",b).classList.remove("on"),250)})};
  const MODES={historia:["Historia","Pistas gratis. Para disfrutar del caso sin presión."],detective:["Detective","Las pistas cuentan en tu puntuación final."],inspector:["Inspector","Sin pistas. Solo tú, el portátil y la sargento."]};
  const menu=a=>{
   if(a==="new"){clearSave();return startGame()}
   if(a==="cont")return startGame(loadSave());
   if(a==="how")return modal(`<h2>Cómo se juega</h2><ol><li><b>Abre el portátil de Alba.</b> Fotos, WhatsApp, correo, notas, archivos y navegador: todo es una pista… o no.</li><li><b>La sargento Vidal</b> te habla por el chat de la derecha.</li><li><b>El Expediente</b> (icono azul del Dock) te marca la <b>diligencia en curso</b>: una cosa a la vez. Puedes contestar allí o en el chat.</li><li>Nueve capítulos y ocho sospechosos. Declaraciones, informes, registros… <b>todos mienten en algo</b>, y nadie es lo que parece hasta el final.</li><li>Busca de verdad: notificaciones antiguas, copias de seguridad, redes Wi-Fi, mensajes borrados, contraseñas escondidas en notas.</li><li><b>Interrogatorios:</b> elige la frase que miente y la prueba que la contradice. ¡Contradicción!</li><li>La partida <b>se guarda sola</b>: usa «Continuar» en el menú.</li><li>Los mensajes de Alba están en catalán; los <b>subtítulos</b> en castellano se activan en el menú.</li><li><b>Revela las fotos:</b> exposición, contraste, niveles, canales, invertir… y la lupa. Hay cosas que solo se ven así.</li><li><b>📎 Enviar a Vidal</b> cualquier foto que te parezca importante.</li><li>Al final, rellena la <b>hoja del juez</b>. Hay varios finales.</li></ol>`);
-  if(a==="mode"){const ks=Object.keys(MODES);S.mode=ks[(ks.indexOf(S.mode)+1)%ks.length];$("[data-mode]",b).textContent=MODES[S.mode][0];return modal(`<h2>${MODES[S.mode][0]}</h2><p>${MODES[S.mode][1]}</p><p class="mmut">Pulsa otra vez para cambiar.</p>`)}
-  if(a==="sub"){S.subs=S.subs===false;$("[data-sub]",b).textContent=S.subs===false?"No":"Sí";return modal(`<h2>Subtítulos</h2><p>Los WhatsApp, notas, correos e Instagram de Alba están en catalán, como en la vida real. Con los subtítulos activados verás la traducción al castellano debajo de cada mensaje, nota, documento e imagen con texto.</p><p class="mmut">Ahora mismo: <b>${S.subs===false?"desactivados":"activados"}</b>.</p>`)}
-  if(a==="snd"){const mu=SND.toggleMute();$("[data-snd]",b).textContent=mu?"No":"Sí";return}
+  if(a==="mode")return choose("Dificultad","Elige cómo quieres jugar.",Object.entries(MODES).map(([k,[n,d]])=>({k,n,d,on:S.mode===k})),k=>{S.mode=k;$("[data-mode]",b).textContent=MODES[k][0]});
+  if(a==="sub")return choose("Subtítulos del catalán","Los WhatsApp, notas, correos e Instagram de Alba están en catalán, como en la vida real.",[{k:"si",n:"Sí",d:"Traducción al castellano debajo de cada mensaje, nota, documento e imagen con texto.",on:S.subs!==false},{k:"no",n:"No",d:"Todo en el idioma original, sin traducir.",on:S.subs===false}],k=>{S.subs=k==="si";$("[data-sub]",b).textContent=k==="si"?"Sí":"No"});
+  if(a==="snd")return choose("Sonido","Música, notificaciones y efectos.",[{k:"si",n:"Sí",d:"Recomendado, mejor con auriculares.",on:!SND.muted},{k:"no",n:"No",d:"Sin ningún sonido.",on:!!SND.muted}],k=>{if((k==="no")!==!!SND.muted)SND.toggleMute();$("[data-snd]",b).textContent=k==="si"?"Sí":"No"});
   if(a==="fs"){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}return}
   if(a==="cred")return modal(`<h2>Créditos</h2><p><b>Un juego de</b> Marc Fernández González</p><p class="mmut">Todos los personajes, lugares y hechos son ficticios. Vallcorba no existe… o eso dicen.</p>`)};
  const startGame=(sv)=>{const t=h("div",{class:"mintro"},`<pre></pre>`);document.body.appendChild(t);b.classList.add("leaving");
