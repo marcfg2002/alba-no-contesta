@@ -2377,7 +2377,7 @@ function boot(){const b=$("#boot");b.className="menu";S.mode="detective";
   <div class="mfoot">≈ 2–3 h · Se guarda solo · Mejor con auriculares</div>
  </div>
  <div class="mboard"><svg class="mstr"></svg>
-  <div class="poster"><div class="ptop">DESAPAREGUDA</div><img src="${IMG("01_alba")}"><b>ALBA SERRA PUIG</b><small>19 anys · vista per última vegada<br>divendres 20/11/2026 · Vallcorba</small><div class="pbot">Si tens informació truca al 112</div></div>
+  <div class="poster"><div class="ptop">DESAPARECIDA</div><img src="${IMG("01_alba")}"><b>ALBA SERRA PUIG</b><small>19 años · vista por última vez<br>viernes 20/11/2026 · Vallcorba</small><div class="pbot">Si tienes información, llama al 112</div></div>
   ${[["03_pol","Pol ?","q1"],["02_iker","Iker ?","q2"],["55_jordi_pujol","Pujol ?","q3"],["04_sergi","Sergi ?","q4"],["59_eric","Èric ?","q5"],["05_montse","Montse ?","q6"],["57_rosa","Rosa ?","q7"],["06_nuria","Núria · 2024","q8"]].map(([im,n,c])=>`<div class="pola ${c}"><img src="${IMG(im)}"><span>${n}</span><i class="pin"></i></div>`).join("")}
  </div></div><div class="mmodal" data-modal></div>`;
  const strings=()=>{const bd=$(".mboard",b),sv=$(".mstr",b);if(!bd||!sv||!bd.offsetWidth)return;const R=bd.getBoundingClientRect();const pc=el=>{const r=el.getBoundingClientRect();return [r.left+r.width/2-R.left,r.top+r.height/2-R.top]};
