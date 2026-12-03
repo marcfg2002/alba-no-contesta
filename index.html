@@ -664,6 +664,45 @@ a.lnk,.lnk{color:#1a0dab;cursor:pointer;text-decoration:none}
 .pko.sel{border-color:#0a84ff;background:#eaf3ff}.pko .chk{font-size:18px;color:#0a84ff;font-weight:400}
 .mtq{display:flex;flex-direction:column;gap:7px;margin:10px 0}.mtq label{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #ccc;border-radius:8px;padding:7px 10px;color:#222;font-size:13.5px}.mtq label span{flex:1}.mtq select{padding:5px 8px;border-radius:6px;border:1px solid #bbb;background:#fafafa;color:#222;max-width:230px}
 .qmap{width:100%;max-width:620px;border:1px solid #ccc;border-radius:8px;margin:10px 0;display:block}.mpp{cursor:pointer}.mpp circle{fill:#fff;stroke:#333;stroke-width:2}.mpp text{fill:#222}.mpp:hover circle{fill:#ffe08a}.mpp.on circle{fill:#0a84ff;stroke:#0a4fa0}.mpp.on text{font-weight:700;fill:#0a4fa0}
+/* ===== experiencia ===== */
+.bell{cursor:pointer;position:relative;padding:0 2px}.bell em{position:absolute;top:-4px;right:-9px;background:#ff453a;color:#fff;font:700 9px/14px var(--sys);min-width:14px;height:14px;border-radius:7px;text-align:center;font-style:normal;padding:0 3px}
+.bell.pulse{animation:bellp 1.6s infinite}@keyframes bellp{0%,100%{transform:rotate(0)}10%{transform:rotate(14deg)}20%{transform:rotate(-12deg)}30%{transform:rotate(8deg)}40%{transform:rotate(0)}}
+[data-batt].low{color:#ff453a;animation:bellp 2s infinite}
+#dim{position:absolute;inset:0;z-index:6900;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;font-size:15px}#dim button{margin-top:14px;padding:10px 18px;border-radius:8px;border:0;background:#30d158;color:#000;font-weight:700;cursor:pointer}
+body.glitchy #desktop{animation:glt .9s steps(2)}@keyframes glt{0%{filter:none;transform:none}20%{filter:hue-rotate(90deg) contrast(1.6);transform:translateX(-6px)}40%{filter:invert(.15);transform:translateX(5px)}60%{filter:contrast(2) saturate(0);transform:translateY(3px)}100%{filter:none;transform:none}}
+body.bigtext #blmsgs .bm{font-size:16px;line-height:1.5}body.bigtext .qt{font-size:18px}body.bigtext .wab,body.bigtext .igm,body.bigtext .nbody,body.bigtext .pd pre{font-size:16px}
+/* tablón fin de capítulo */
+#board{position:fixed;inset:0;z-index:9500;background:radial-gradient(ellipse at center,#2a1f17,#0b0806);display:flex;align-items:center;justify-content:center;animation:fin .6s;transition:opacity .5s}#board.out{opacity:0}
+.bdin{text-align:center;color:#eee;max-width:1000px;padding:20px}.bdin small{font:700 12px var(--mono);letter-spacing:.2em;color:#ff9f0a}.bdin h2{font:800 40px var(--sys);margin:6px 0 22px}
+.bdg{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}.bdp{position:relative;width:110px;background:#f4f1ea;padding:6px 6px 24px;box-shadow:0 8px 24px rgba(0,0,0,.6);transform:rotate(-2deg)}.bdp:nth-child(even){transform:rotate(2.5deg)}
+.bdp img{width:100%;height:120px;object-fit:cover;display:block}.bdp span{position:absolute;bottom:4px;left:0;right:0;font:700 17px "Caveat",cursive;color:#222}.bdp.unk img{filter:grayscale(1) brightness(.6)}
+.stamp{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-14deg);font:900 12px var(--mono);letter-spacing:.06em;padding:4px 6px;border:3px solid;border-radius:4px;white-space:nowrap;background:rgba(255,255,255,.75)}
+.stamp.red{color:#c0281e;border-color:#c0281e}.stamp.amber{color:#b86b00;border-color:#b86b00}.stamp.grey{color:#555;border-color:#555}.stamp.fresh{opacity:0;transform:translate(-50%,-50%) rotate(-14deg) scale(2.6)}.stamp.fresh.in{opacity:1;transform:translate(-50%,-50%) rotate(-14deg) scale(1);transition:.22s cubic-bezier(.3,1.6,.6,1)}
+.bdin p{max-width:640px;margin:24px auto 18px;color:#cbb;font-size:15px;line-height:1.5}.bdin button{padding:11px 26px;border-radius:99px;border:1px solid #ff9f0a;background:transparent;color:#ff9f0a;font-weight:700;cursor:pointer;font-size:15px}.bdin button:hover{background:#ff9f0a;color:#000}
+@keyframes fin{from{opacity:0}}
+/* epílogo */
+#epi{position:fixed;inset:0;z-index:9900;background:#000;display:flex;align-items:center;justify-content:center;animation:fin 1.2s;transition:opacity .6s}#epi.out{opacity:0}
+.epcard{width:min(440px,92vw);height:min(640px,88vh);background:#0b141a;border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.8),0 0 0 1px #222}
+.epcard>small{font:700 11px var(--mono);letter-spacing:.2em;color:#8696a0;text-align:center;padding:12px}.ephd{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#202c33;color:#e9edef}.ephd img{width:40px;height:40px;border-radius:50%;object-fit:cover}.ephd span{display:block;font-size:12px;color:#8696a0}
+.epm{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:6px;background:#0b141a}.epb{align-self:flex-start;max-width:82%;background:#202c33;color:#e9edef;padding:8px 10px 18px;border-radius:0 10px 10px 10px;font-size:14.5px;position:relative;animation:fin .4s}.epb i{position:absolute;right:8px;bottom:3px;font-size:10px;color:#8696a0;font-style:normal}.epb .sub{color:#aebac1}
+.epcard button{margin:12px;padding:12px;border-radius:99px;border:0;background:#00a884;color:#fff;font-weight:700;cursor:pointer;font-size:15px}
+/* créditos */
+.crd{text-align:center}.crs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}.crs img{width:64px;height:84px;object-fit:cover;filter:grayscale(1) contrast(1.1);border-radius:3px;transition:.4s}.crs img:hover{filter:none}
+.crd p{font:800 28px var(--sys);margin:4px 0}.crd small{display:block;color:#999;letter-spacing:.15em;font:600 11px var(--mono);margin-top:10px}.crd b{font-size:20px}
+/* cine */
+.cine{position:fixed;inset:0;z-index:9700;background:#000;overflow:hidden;opacity:0;transition:opacity .9s;cursor:pointer}.cine.on{opacity:1}.cine.out{opacity:0}
+.cbg{position:absolute;inset:-4%;background:center/cover;filter:grayscale(.35) brightness(.5) contrast(1.1);animation:kb 7s linear forwards}@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,1%)}}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grn .5s steps(4) infinite}@keyframes grn{0%{transform:translate(0,0)}25%{transform:translate(-5%,3%)}50%{transform:translate(4%,-4%)}75%{transform:translate(-3%,-2%)}}
+.lb{position:absolute;left:0;right:0;height:12vh;background:#000;z-index:2;transition:transform 1s}.lb.t{top:0;transform:translateY(-100%)}.lb.b{bottom:0;transform:translateY(100%)}.cine.on .lb,.cold .lb{transform:none}
+.ctx{position:absolute;left:8vw;bottom:18vh;z-index:3;color:#fff;max-width:70vw}.ctx small{font:700 13px var(--mono);letter-spacing:.3em;color:#ff453a}.ctx b{display:block;font:800 clamp(40px,7vw,92px)/1 var(--sys);margin:10px 0 12px;letter-spacing:-.02em;animation:tin 1.2s .3s both}.ctx span{display:block;font:600 15px var(--mono);color:#ccc;letter-spacing:.1em}.ctx em{display:block;font:italic 400 clamp(18px,2vw,26px) Georgia,serif;color:#eee;margin-top:14px;animation:tin 1.2s .8s both}
+@keyframes tin{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
+.cine.flash .ctx{bottom:16vh}.cine.flash .cbg{filter:grayscale(.2) brightness(.6) contrast(1.15)}
+.cold{position:fixed;inset:0;z-index:9800;background:#000;transition:opacity .8s;overflow:hidden}.cold.out{opacity:0}.cold.white{background:#fff}.cold.noise .grain{opacity:.6}
+.cst{position:absolute;inset:12vh 0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eee;text-align:center}.cst.in{animation:fin 1s}
+.cst .shot{position:absolute;inset:0;background:center/cover;filter:grayscale(.3) brightness(.55);animation:kb 4s linear forwards}.cst .shot.dark{filter:brightness(.9)}.cst .cap{position:relative;font:italic 22px Georgia,serif;margin-top:auto;margin-bottom:4vh;text-shadow:0 2px 12px #000}.cst .big{position:relative;font:800 120px var(--mono);margin:0;color:#ff453a;letter-spacing:-.04em}
+.cst .bub{position:relative;background:#005c4b;color:#e9edef;padding:12px 16px;border-radius:12px 0 12px 12px;font-size:20px;max-width:70vw}.cst .bub small{display:block;font-size:12px;color:#9fd;margin-top:6px}
+.cold .skip{position:absolute;right:24px;bottom:calc(12vh + 18px);z-index:4;background:transparent;border:1px solid #666;color:#aaa;padding:7px 14px;border-radius:99px;cursor:pointer}
+.bell{display:inline-flex;align-items:center;gap:3px;line-height:1}.bell.has{background:#ff453a;color:#fff;border-radius:99px;padding:2px 8px;font-size:12px;box-shadow:0 0 0 2px rgba(255,69,58,.35)}.bell.has b{font-weight:700}
 </style></head><body>
 <div id="boot"></div><div id="screen"></div><div id="countdown"></div><div id="rsbar"></div><div id="ending"></div>
 <script>{
@@ -1346,29 +1385,31 @@ const SND = (()=>{
   sting(){tone(73.4,2.5,{type:"sawtooth",vol:.09,at:.02});tone(77.8,2.5,{type:"sawtooth",vol:.08,at:.02});noise(1.2,{vol:.18,f:300,q:.3,type:"lowpass"})},
   ring(){[0,.45].forEach(d=>{tone(880,.38,{vol:.11,delay:d});tone(1108,.38,{vol:.07,delay:d})})},
   hangup(){tone(480,.25,{type:'square',vol:.04});tone(620,.25,{type:'square',vol:.04,delay:.3})},
+  radio(){noise(.35,{vol:.22,f:1800,q:1.5});tone(1250,.08,{type:"square",vol:.05,delay:.36});noise(.25,{vol:.12,f:2600,q:3,delay:.45})},
+  buzz(){for(let i=0;i<3;i++)tone(140,.18,{type:"square",vol:.05,delay:i*.25})},
   win(){[261.6,329.6,392,523.2,659.3].forEach((f,i)=>tone(f,4,{vol:.09,at:.3,delay:i*.25}))}
  };
  // -------- generative score --------
  const chords=[[146.8,174.6,220],[116.5,146.8,174.6],[130.8,164.8,196],[110,130.8,164.8]];
  let ci=0;
  const padStep=()=>{
-  if(!ac)return; const ch=chords[ci++%chords.length];const tense=musicMode===2;
+  if(!ac)return; const ch=chords[ci++%chords.length];const tense=musicMode>=3;
   ch.forEach((f,i)=>{const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),lp=ac.createBiquadFilter();
    o.type="sawtooth";o2.type="sine";o.frequency.value=f*(tense?.5:1);o2.frequency.value=f*(tense?1.0595:1.003);o.detune.value=(i-1)*7;
    lp.type="lowpass";lp.frequency.value=tense?500:700;lp.Q.value=4;lp.frequency.linearRampToValueAtTime(tense?1100:350,t()+9);
    g.gain.setValueAtTime(0,t());g.gain.linearRampToValueAtTime(tense?.05:.035,t()+3);g.gain.linearRampToValueAtTime(0,t()+10);
    o.connect(lp);o2.connect(lp);lp.connect(g);g.connect(musG);o.start();o2.start();o.stop(t()+10.2);o2.stop(t()+10.2)});
-  if(Math.random()<.5){const f=[587,698,880,523,659][Math.floor(Math.random()*5)]*(tense?.94:1);tone(f,5,{vol:.018,at:.6,delay:2+Math.random()*3,dest:musG})}
+  if(musicMode===2&&Math.random()<.6)tone(277.2,6,{type:"triangle",vol:.02,at:2,delay:1+Math.random()*4,dest:musG});if(Math.random()<.5){const f=[587,698,880,523,659][Math.floor(Math.random()*5)]*(tense?.94:1);tone(f,5,{vol:.018,at:.6,delay:2+Math.random()*3,dest:musG})}
  };
  const startMusic=(mode=1)=>{
   init(); if(!ac)return; musicMode=mode;
-  musG.gain.cancelScheduledValues(t());musG.gain.linearRampToValueAtTime(muted?0:(mode===2?.9:.7),t()+3);
-  if(!padTimer){padStep();padTimer=setInterval(padStep,mode===2?6000:8000)}
-  else{clearInterval(padTimer);padTimer=setInterval(padStep,mode===2?6000:8000)}
+  musG.gain.cancelScheduledValues(t());musG.gain.linearRampToValueAtTime(muted?0:[0,.6,.7,.8,.95][mode]||.7,t()+3);const iv=[0,9000,7500,6000,4200][mode]||8000;
+  if(!padTimer){padStep();padTimer=setInterval(padStep,iv)}
+  else{clearInterval(padTimer);padTimer=setInterval(padStep,iv)}
   if(!musNodes.length){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=36.7;g.gain.value=.08;o.connect(g);g.connect(musG);o.start();
    const n=ac.createBufferSource();n.buffer=noiseBuf;n.loop=true;const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=400;const ng=ac.createGain();ng.gain.value=.025;n.connect(lp);lp.connect(ng);ng.connect(musG);n.start();musNodes=[o,n]}
   clearInterval(hbTimer);
-  if(mode===2){let k=0;hbTimer=setInterval(()=>{if(!muted){tone(52,.35,{vol:.22,glide:40,dest:musG});setTimeout(()=>tone(50,.3,{vol:.15,glide:38,dest:musG}),220)}},1150)}
+  if(mode===4){hbTimer=setInterval(()=>{if(!muted){tone(52,.35,{vol:.26,glide:40,dest:musG});setTimeout(()=>tone(50,.3,{vol:.18,glide:38,dest:musG}),200)}},720)}
  };
  const stopMusic=()=>{if(!ac)return;musG.gain.linearRampToValueAtTime(0,t()+2);clearInterval(hbTimer)};
  // -------- voicemail playback --------
@@ -1412,7 +1453,7 @@ const SND = (()=>{
  const stopVM=()=>{if(!vm)return;vm.nodes.forEach(n=>{try{n.stop()}catch(e){}});try{vm.out.disconnect()}catch(e){};if(vm.speech&&window.speechSynthesis)speechSynthesis.cancel();vm=null};
  const bg=kind=>{init();if(!ac||muted)return()=>{};const n=ac.createBufferSource();n.buffer=noiseBuf;n.loop=true;const f=ac.createBiquadFilter();f.type="lowpass";f.frequency.value=kind==="wind"?520:260;const g=ac.createGain();g.gain.value=kind==="wind"?.32:.05;n.connect(f);f.connect(g);g.connect(sfxG);n.start(0,Math.random());const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=.23;lg.gain.value=kind==="wind"?.14:.01;l.connect(lg);lg.connect(g.gain);l.start();return()=>{try{g.gain.linearRampToValueAtTime(0,t()+.4);setTimeout(()=>{try{n.stop();l.stop()}catch(e){}},500)}catch(e){}}};
  return {get muted(){return muted},bg,init,fx:new Proxy(fx,{get:(o,k)=>(...a)=>{if(!ac||muted)return;try{o[k](...a)}catch(e){}}}),startMusic,stopMusic,playVM,stopVM,
-  toggleMute(){muted=!muted;if(ac){musG.gain.linearRampToValueAtTime(muted?0:(musicMode===2?.9:.7),t()+.4)}if(muted)stopVM();return muted},get muted(){return muted},get mode(){return musicMode}};
+  toggleMute(){muted=!muted;if(ac){musG.gain.linearRampToValueAtTime(muted?0:[0,.6,.7,.8,.95][musicMode]||.7,t()+.4)}if(muted)stopVM();return muted},get muted(){return muted},get mode(){return musicMode}};
 })();
 
 // ===================== PORTÁTIL DE ALBA: ventanas y apps =====================
@@ -1645,7 +1686,7 @@ function appSettings(){const b=h("div",{style:"display:flex;flex:1"});let cur="w
  const draw=()=>{const sec={wifi:["📶","Wi-Fi"],bt:["🔵","Bluetooth"],ntf:["🔔","Notificaciones"],gen:["⚙️","General"]};
   let main="";if(cur==="wifi")main=`<h2>Wi-Fi</h2><div class="setrow"><b>Wi-Fi</b><span>Conectado · MOSSOS_LAB_FORENSE</span></div><h4>Redes conocidas</h4>${WIFI.map((w,i)=>`<div class="setrow"><b>${esc(w.n)}${w.lbl?` <em>${w.lbl}</em>`:""}</b><button class="btn" data-w="${i}">Detalles…</button></div><div class="setdet" data-wd="${i}" style="display:none"><dl><dt>Seguridad</dt><dd>${w.sec}</dd>${w.first?`<dt>Primera conexión</dt><dd>${w.first}</dd>`:""}<dt>Última conexión</dt><dd>${w.last}</dd><dt>IP pública (último uso)</dt><dd><code>${w.ip}</code></dd></dl></div>`).join("")}`;
   else if(cur==="gen")main=`<h2>General</h2><div class="setrow"><b>Nombre</b><span>MacBook Air de Alba</span></div><div class="setrow"><b>Usuario</b><span>alba</span></div><div class="setrow"><b>Pista de contraseña</b><span>la càmera de l'avi + l'any que me la va regalar${sub("la càmera de l'avi + l'any que me la va regalar")}</span></div>`;
-  else if(cur==="ntf")main=`<h2>Notificaciones</h2><div class="setrow"><b>Mostrar vistas previas</b><span>Siempre</span></div><div class="setrow"><b>Historial</b><span>Haz clic en la fecha y hora de la barra de menús</span></div>`;
+  else if(cur==="ntf")main=`<h2>Notificaciones</h2><div class="setrow"><b>Mostrar vistas previas</b><span>Siempre</span></div><div class="setrow"><b>Historial</b><span>Haz clic en 🔔 en la barra de menús, arriba a la derecha</span></div>`;
   else main=`<h2>Bluetooth</h2><div class="setrow"><b>AirPods de Alba</b><span>No conectado</span></div><div class="setrow"><b>Pixel 8</b><span>No conectado · visto por última vez 20 nov, 18:10</span></div>`;
   b.innerHTML=`<div class="side">${Object.entries(sec).map(([k,[i,n]])=>`<div class="it ${k===cur?"on":""}" data-s="${k}">${i} ${n}</div>`).join("")}</div><div class="main setm">${main}</div>`;
   $$("[data-s]",b).forEach(e=>e.onclick=()=>{cur=e.dataset.s;draw()});$$("[data-w]",b).forEach(e=>e.onclick=()=>{const d=$(`[data-wd="${e.dataset.w}"]`,b);d.style.display=d.style.display==="none"?"block":"none";GAME.ev("wifi:"+WIFI[+e.dataset.w].n)})};
@@ -1653,7 +1694,7 @@ function appSettings(){const b=h("div",{style:"display:flex;flex:1"});let cur="w
 
 // ---------- CENTRO DE NOTIFICACIONES ----------
 function notifCenter(){let p=$("#ncenter");if(p){p.remove();return}p=h("div",{id:"ncenter"});
- p.innerHTML=`<div class="nch">Notificaciones<small>Historial de este Mac</small></div>${NOTIF.map(n=>`<div class="ncn"><div class="ic">${ICONS[n.app]||ICONS.finder}</div><div><b>${esc(n.who)}<span>${n.d}</span></b><p>${esc(n.txt)}</p>${sub(n.txt)}</div></div>`).join("")}<div class="ncf">Las notificaciones se guardan aunque el mensaje se borre después.</div>`;
+ p.innerHTML=`<div class="nch">Notificaciones<small>Historial de este Mac</small></div>${NOTIF.map(n=>`<div class="ncn"><div class="ic">${ICONS[n.app]||ICONS.finder}</div><div><b>${esc(n.who)}<span>${n.d}</span></b><p>${esc(n.txt)}</p>${sub(n.txt)}</div></div>`).join("")}<div class="ncf">Este Mac guarda las notificaciones aunque el mensaje se borre después.</div>`;
  $("#desktop").appendChild(p);SND.fx.click();GAME.ev("notifs");setTimeout(()=>addEventListener("mousedown",function c(e){if(!e.target.closest("#ncenter,[data-clk]")){p.remove();removeEventListener("mousedown",c)}}),50)}
 
 function noteViewer(id){const n=NOTES.find(x=>x.id===id);const b=h("div",{class:"nbody",style:"flex:1"});b.innerHTML=n.body+(SUBON()&&NOTES_ES[id]?`<div class="trbox"><b>🌐 Traducción</b>${esc(NOTES_ES[id])}</div>`:"");const w=createWin({key:"nv:"+id,title:n.t,w:640,h:560,body:b,app:"TextEdit",tools:`<button data-sh>📎 Enviar a Vidal</button>`});$("[data-sh]",w).onclick=()=>shareToVidal("note_"+id,n.t);GAME.ev("note:"+id)}
@@ -1896,7 +1937,7 @@ const STEPS=[
  // ===== CAP 1 =====
  {id:"login",ch:1,kind:"ev",ev:"login",t:"Entra en el portátil de Alba.",sum:"Portátil desbloqueado: «pentax2022».",
   hints:["La pista de la contraseña está en la pantalla de bloqueo. La cámara de la bolsa de pruebas es la del abuelo.","Una Pentax. ¿En qué año cumplió Alba 15? Tiene 19 y cumple en agosto; estamos en noviembre de 2026.","pentax2022"],
-  vidal:["Dentro. Bien.","Tiene el móvil sincronizado con el portátil: WhatsApp, correo, notas, fotos. Pero cuidado: el Mac lleva días sin conexión, puede que no esté todo.","Empieza por lo básico."]},
+  vidal:["Dentro. Bien.","Tiene el móvil sincronizado con el portátil: WhatsApp, correo, notas, fotos. Pero ojo: lo último que subió el móvil no está en este Mac. Puede que no esté todo.","Empieza por lo básico."]},
  {id:"ultimo",ch:1,t:"¿A quién escribió Alba por última vez antes de desaparecer, y qué le pidió que hiciera si no daba señales?",sum:"Último mensaje: a Iker, 20:24. Antes: «si no et contesto en una hora, truca'm».",
   need:[[/iker|soler/,"Iker, sí. ¿Y qué le pidió?"],[/truc|llam|una hora|avis|contest|respon|telefon|preocup|busca/,"Eso le pidió. ¿A quién?"]],
   hints:["WhatsApp, el chat más reciente con mensajes de Alba (los suyos van en verde).","El viernes 20, a las 19:58.","A Iker: «si no et contesto en una hora, truca'm»."],
@@ -1907,7 +1948,7 @@ const STEPS=[
   vidal:["Encantador.","Tiene una denuncia archivada por amenazas a otra ex. El patrón es el mismo.","Fíjate en algo: antes de esos mensajes hay uno BORRADO. A las 23:55. Lo que borras es lo que no quieres que se lea."]},
  {id:"borrado",ch:1,t:"Pol borró un mensaje el 18/11 a las 23:55. Recupéralo: ¿qué decía?",sum:"Mensaje borrado de Pol: «si no ets meva, no seràs de ningú».",
   need:[[/de ningu|seras|meva|mia|de nadie|no seras/,""]],
-  hints:["Lo que se borra en un chat no siempre se borra de todas partes de un ordenador.","Los Mac guardan un historial de notificaciones. Haz clic en la fecha y la hora de la barra de menús, arriba a la derecha.","«Si no ets meva, no seràs de ningú»."],
+  hints:["Lo que se borra en un chat no siempre se borra de todas partes de un ordenador.","Los Mac guardan un historial de notificaciones: la campana 🔔 de arriba a la derecha.","«Si no ets meva, no seràs de ningú»."],
   vidal:["«Si no eres mía, no serás de nadie.»","…","Eso es lo que escribe alguien que ya lo ha pensado. Necesito saber dónde estaba Pol el viernes por la noche."]},
  {id:"polcasa",ch:1,t:"¿Dónde estaba Pol a las 23:24 del viernes 20?",sum:"Pol estaba frente a casa de Alba a las 23:24 («estic a baix de casa teva»).",
   need:[[/casa|baix|portal|puerta|porta|vallcorba|delante|frente|abajo|timbre|calle|montse|madre/,""]],
@@ -2097,7 +2138,7 @@ function pump(){if(!Q.length){busy=false;return}busy=true;const job=Q[0];
  const next=()=>{if(!job.items.length){Q.shift();job.done&&job.done();return pump()}let it=job.items.shift();
   if(it.pause)return setTimeout(next,it.pause);if(it.doc){addDoc(it.doc);return next()}if(it.fn){it.fn();return next()}
   if(typeof it==="string")it=it.replace(/\{name\}/g,S.name);
-  const dur=typeof it==="string"?Math.min(2600,500+it.length*24):1200;typing(true);
+  const dur=(typeof it==="string"?Math.min(2600,500+it.length*24):1200)*(S.tspeed||1);typing(true);
   setTimeout(()=>{typing(false);addMsg("them",it);SND.fx.blIn();if(MOS.min||MOS.tab!=="chat")MOS.unread();setTimeout(next,300)},dur)};next()}
 let REPLAY=false;
 function addMsg(who,it){if(!REPLAY){S.chat=S.chat||[];S.chat.push([who,typeof it==="string"?it.replace(/\{name\}/g,S.name):{img:it.img,vid:it.vid,cap:it.cap}]);if(S.chat.length>400)S.chat.splice(0,S.chat.length-400)}const box=$("#blmsgs"),ty=$(".typing",box);let el;
@@ -2147,7 +2188,7 @@ const LESSON={
 STEPS.forEach(s=>s.kind=s.kind||"q");
 const cur=()=>STEPS[S.step];
 const GAME={
- ev(e){if(e==="unlock")S.flags.unlocked=1;if(e==="login")S.flags.login=1;
+ ev(e){EXP.on(e);if(e==="unlock")S.flags.unlocked=1;if(e==="login")S.flags.login=1;
   const st=cur();if(!st||S.ended)return;
   if(st.kind==="ev"&&st.ev===e&&!SOLVING)return solve(st)},
  edit(id,E){const tryL=(k,ok)=>{if(!ok||S.learned[k])return;S.learned[k]=1;SND.fx.unlock();const L=LESSON[k];
@@ -2166,7 +2207,7 @@ const GAME={
   say([pick(["Céntrate en la diligencia: ","Ahora mismo necesito esto: ","Vamos por partes: "])+(st?st.t:"la hoja final.")])}
 };
 function startChapter(n){S.ch=n;S.dt0=Date.now();const c=CHAP[n];
- const card=h("div",{class:"daycard"},`<div><small>CAPÍTULO ${n} / ${NCH}</small><b>${c.n}</b><span>${c.d} · ${Math.floor(c.t/60)}:${String(c.t%60).padStart(2,"0")}<br>${c.sub}</span></div>`);document.body.appendChild(card);SND.fx.thud();setTimeout(()=>card.classList.add("out"),3000);setTimeout(()=>card.remove(),4000);
+ EXP.cineCard(n);
  const intro={
   1:[`Bien, ${S.name}.`,{img:"33_habitacion",cap:"Habitación de Alba · esta tarde"},"Su madre nos ha dado el portátil. Ni ella sabe la contraseña. Alba le dijo una vez que era «la càmera de l'avi i l'any que me la va regalar».",{img:"08_espejo",cap:"Alba con su cámara"},"La cámara la tengo aquí, en la bolsa de pruebas. Una Pentax K1000. Su abuelo se la regaló cuando cumplió quince.","Alba tiene 19 y cumple en agosto. Haz cuentas.",{doc:"denuncia"},{doc:"fichas"},"Te he dejado la denuncia y mi hoja de trabajo en el EXPEDIENTE (icono azul del Dock). Ahí verás siempre la diligencia en curso.","Una cosa a la vez. Puedes contestarme por aquí o en el Expediente."],
   2:["Pol está en la sala dos. Ha pedido abogado y ha declarado.",{doc:"d_pol"},"Miente. Ya sabes en qué."],
@@ -2174,10 +2215,10 @@ function startChapter(n){S.ch=n;S.dt0=Date.now();const c=CHAP[n];
   4:["El abogado de Pujol llega a las cuatro. Mientras tanto, Iker.","Ha declarado esta mañana.",{doc:"d_iker"},"Y ha borrado mensajes de su chat con Alba. El sábado por la mañana, una hora después de que Montse lo llamara.","¿Quién borra los mensajes de su mejor amiga desaparecida?","El móvil de Alba hacía copia de WhatsApp cada noche en su Google Drive. Te autorizo a restaurarla.",{fn:()=>{S.flags.drive=1}}],
   5:["Necesito parar un momento.","Núria Casals. Alba creía que estaba viva y que le escribía.","Si es verdad, la tengo que encontrar yo. Si es mentira… alguien ha usado a una chica muerta como cebo."],
   6:["Estoy en casa de Rosa.",{img:"57_rosa",cap:"Rosa Puig · esta noche"},"No ha tocado nada en dos años.",{img:"58_hab_nuria",cap:"Habitación de Núria · tal como la dejó"},"Hay una tableta encendida en la mesa. Rosa dice que cada noche lee los mensajes viejos de su hija.","Una madre sola, que sabe lo de la gata, lo del faro, cada detalle de la vida de las dos primas. Con una tableta encendida a medianoche.","Dime que me equivoco."],
-  7:["Meta ha contestado.",{doc:"meta1"},"Faltan los datos de registro, pero hay IPs. Tres de ellas se repiten. Averigua de quién es esa conexión."],
-  8:["Con la orden, Google nos ha entregado todo: fotos nuevas del viernes, la carpeta de escaneos y la papelera.","Sergi ha venido a declarar por su propio pie. Muy amable. Muy tranquilo. Hasta nos ha invitado a ver su laboratorio.",{img:"31_cuarto_oscuro",cap:"Foto Valls · cuarto oscuro · visita voluntaria"},{doc:"d_sergi"},"Vamos a desmontarle la noche, minuto a minuto."],
+  7:["Anoche soñé con Núria. Hacía dos años que no me pasaba.","Meta ha contestado.",{doc:"meta1"},"Faltan los datos de registro, pero hay IPs. Tres de ellas se repiten. Averigua de quién es esa conexión."],
+  8:["Con la orden, Google nos ha entregado todo: fotos nuevas del viernes, la carpeta de escaneos y la papelera.","Sergi ha venido a declarar por su propio pie. Muy amable. Muy tranquilo. Hasta nos ha invitado a ver su laboratorio.",{img:"31_cuarto_oscuro",cap:"Foto Valls · cuarto oscuro · visita voluntaria"},"Al irse me ha dado la mano. La misma mano que le estreché en 2024, cuando me dio las gracias por buscarla.",{doc:"d_sergi"},"Vamos a desmontarle la noche, minuto a minuto."],
   9:["Sergi está en su casa. Tengo una patrulla vigilando. Pujol sigue sin hablar. Èric, en el calabozo.","Si detengo a Sergi y calla, Alba se muere de sed en algún sitio. Necesito saber dónde está ANTES de tocarlo.","Alba fotografió algo el 15 de noviembre, de noche. Algo que alguien cortó del negativo."]}[n];
- later(1300,()=>say(intro,()=>{S.trans=0;refreshExp();renderCase();const st=cur();if(st&&st.pre)st.pre();if(n===1){S.flags.lockHint=1;showLockHint()}if(n>1)notify({icon:"exp",title:`Capítulo ${n}`,text:esc(cur().t),onclick:()=>appExp("dil")})}))}
+ later(2600,()=>say(intro,()=>{S.trans=0;EXP.chapter(n);refreshExp();renderCase();const st=cur();if(st&&st.pre)st.pre();if(n===1){S.flags.lockHint=1;showLockHint()}if(n>1)notify({icon:"exp",title:`Capítulo ${n}`,text:esc(cur().t),onclick:()=>appExp("dil")})}))}
 function addDoc(k,silent){if(S.docs.includes(k))return;S.docs.push(k);if(!silent)notify({icon:"exp",title:"Documento nuevo",text:esc(DOCS[k].t),onclick:()=>openDoc(k)});setBadge("exp",(+($('#dock .di[data-app="exp"] .badge')||{}).textContent||0)+1);refreshExp()}
 function tryAnswer(q,a,fromChat){if(q.trap)for(const [re,m] of q.trap)if(re.test(a)){S.wrong++;say([m]);feedback("✗ "+m,"bad");return true}
  const got=S.got[q.id]=S.got[q.id]||[];let hit=null;q.need.forEach((n,k)=>{if(n[0].test(a)&&!got.includes(k)){got.push(k);hit=n[1]}});
@@ -2217,15 +2258,15 @@ function interrogate(ev){const q=cur();if(!q||q.kind!=="inter"||S.ended||IBUSY)r
  if(S.strk[q.id]>=3&&S.mode!=="inspector"){lines.push("Déjame a mí. Fíjate en esta: «"+r.st[r.lie[0]]+"»");S.strk[q.id]=0}
  say(lines);feedback("✗ No ha funcionado.","bad")}
 let SOLVING=false;
-function solve(q){if(SOLVING)return;SOLVING=true;S.fb=null;S.sel=null;S.flags["s:"+q.id]=1;S.log.push(q.id);SND.fx.unlock();
+function solve(q){if(SOLVING)return;SOLVING=true;S.fb=null;S.sel=null;S.flags["s:"+q.id]=1;S.log.push(q.id);SND.fx.unlock();EXP.cineFlash(q.id);
  const lines=(q.kind==="inter"?q.conf:q.vidal).slice();
  S.step++;refreshExp();renderCase();
  say(lines,()=>{SOLVING=false;const nx=cur();
   if(!nx){refreshExp();return}
-  if(nx.ch!==q.ch){S.trans=1;return later(1200,()=>startChapter(nx.ch))}
+  if(nx.ch!==q.ch){S.trans=1;return later(1200,()=>EXP.board(q.ch,()=>startChapter(nx.ch)))}
   if(nx.pre)nx.pre();
   if(nx.kind==="ev"&&has(nx.ev==="unlock"?"unlocked":nx.ev==="restore"?"restore":nx.ev==="iglogin"?"iglog":"x"))return solve(nx);
-  refreshExp();renderCase()})}
+  EXP.step();refreshExp();renderCase()})}
 function feedback(txt,cls){S.fb=[txt,cls];refreshExp()}
 function showLockHint(){const l=$("#lock .lkhint");if(l)l.style.display="block"}
 
@@ -2254,7 +2295,7 @@ function refreshExp(){const w=OS.wins.exp;if(!w)return;const b=$(".exp",w);const
  if(EXP_TAB==="sus"){html+=["pol","pujol","iker","eric","rosa","montse","sergi"].filter(k=>!SUSV[k]||L_(SUSV[k])||(k==="pujol"&&L_("pujol"))).map(k=>{const t=SUS[k]();return `<div class="sus2"><img src="${IMG(PEOPLE[k].img)}"><div><b>${PEOPLE[k].n}</b><small>${PEOPLE[k].d}</small>${t?`<p>${esc(t)}</p>`:`<p class="mut">Sin datos todavía.</p>`}</div></div>`}).join("")+
   `<div class="sus2"><img src="${IMG("01_alba")}"><div><b>Alba Serra Puig</b><small>${PEOPLE.alba.d}</small><p>Vista por última vez: viernes 20/11.${S.log.includes("unlock")?" Buscaba a su prima Núria en las masías privadas.":""}</p></div></div>`+
   `<div class="sus2"><img src="${IMG("06_nuria")}"><div><b>Núria Casals Puig</b><small>26 años en 2024.</small><p>${esc(SUS.nuria())}</p></div></div>`}
- if(EXP_TAB==="tec")html+=`<p class="mut">Técnicas de revelado que has usado en la investigación.</p>`+Object.keys(LESSON).map(k=>`<div class="tech2 ${S.learned[k]?"on":""}"><b>${S.learned[k]?"✓":"○"} ${LESSON[k][0].replace("📸 Has ","").replace(/^./,c=>c.toUpperCase())}</b>${S.learned[k]?`<p>${LESSON[k][1]}</p>`:`<p class="mut">Sin descubrir.</p>`}</div>`).join("");
+ if(EXP_TAB==="tec")html+=`<p class="mut">Técnicas de revelado que has usado en la investigación.</p><div class="tech2 ${S.cb.length===6?"on":""}"><b>⌂ Cases Buides · ${S.cb.length}/6</b><p class="mut">Fotos del proyecto de Alba escondidas por el portátil. Ábrelas para encontrarlas.</p></div>`+Object.keys(LESSON).map(k=>`<div class="tech2 ${S.learned[k]?"on":""}"><b>${S.learned[k]?"✓":"○"} ${LESSON[k][0].replace("📸 Has ","").replace(/^./,c=>c.toUpperCase())}</b>${S.learned[k]?`<p>${LESSON[k][1]}</p>`:`<p class="mut">Sin descubrir.</p>`}</div>`).join("");
  if(EXP_TAB==="final"){if(!S.flags.final)html+=`<div class="empty">🔒 La hoja final se abre al terminar el último capítulo.</div>`;
   else html+=`<div class="solf2">${FINAL.map(f=>`<label>${f.l}<select data-s="${f.k}"><option>—</option>${f.o.map(o=>`<option>${esc(o)}</option>`).join("")}</select></label>`).join("")}<h3>Reconstruye la noche del viernes 20</h3>${TL.map(t=>`<label>${t.l}<select data-tl="${t.k}"><option>—</option>${TLO.map(o=>`<option>${o}</option>`).join("")}</select></label>`).join("")}<button class="btn pri big" data-send>⚖️ Enviar al juez</button></div>`}
  b.innerHTML=html+`</div>`;
@@ -2292,7 +2333,7 @@ const RIGHT={culpable:"Sergi Valls",falsa:"Sergi Valls",cubre:"Montse Puig",luga
 const TL=[{k:"t1",l:"Alba sigue en Foto Valls y le hace una foto a Sergi",r:"20:47"},{k:"t2",l:"Sergi falsifica la hora de entrega",r:"20:49"},{k:"t3",l:"Alguien borra el vídeo desde el móvil de Alba",r:"21:10"},{k:"t4",l:"Última señal del móvil de Alba",r:"21:12"},{k:"t5",l:"Pol llama al timbre y Montse le abre sola",r:"23:20"},{k:"t6",l:"Sergi llama a Montse para pedirle la coartada",r:"23:58"}];
 const TLO=["19:45","20:47","20:49","20:52","21:00","21:10","21:12","21:44","22:31","23:20","23:58"];
 const ENDING={
- judge(v,tl){S.ended=true;clearSave();const ks=Object.keys(RIGHT);const okk=ks.filter(k=>v[k]===RIGHT[k]).length;const okt=TL.filter(t=>tl[t.k]===t.r).length;S.score=[okk,okt];const nuriaOK=v.nuria===RIGHT.nuria;
+ judge(v,tl){S.ended=true;S.v=v;clearSave();const ks=Object.keys(RIGHT);const okk=ks.filter(k=>v[k]===RIGHT[k]).length;const okt=TL.filter(t=>tl[t.k]===t.r).length;S.score=[okk,okt];const nuriaOK=v.nuria===RIGHT.nuria;
   const good=v.culpable===RIGHT.culpable&&v.lugar===RIGHT.lugar;
   if(good)return OP.start(nuriaOK);
   else if(v.culpable===RIGHT.culpable)say(["Detenemos a Sergi. No dice ni una palabra.","Y en el sitio que me has dicho no hay nadie. Seguimos buscando a ciegas."],()=>later(3000,()=>ENDING.show("late")));
@@ -2304,11 +2345,11 @@ const ENDING={
    "Montse Puig declaró durante seis horas. Aún no sabe cómo perdonarse. Alba sí sabe cómo perdonarla: ya lo ha hecho.",
    "Pol Ferrer tiene una orden de alejamiento. Iker Soler va a terapia por el juego; Alba lo acompaña a cada sesión.","Jordi Pujol sigue echando a gritos a todo el que se acerca a su finca. Èric Vila recibió, por fin, una disculpa por escrito de la sargento Vidal.",
    `<img src="${IMG("07_terraza")}" class="endimg">`,
-   "Alba entregó «Cases Buides» en marzo. Doce copias en papel baritado. La última es la puerta en arco de Mas Rovira, tapiada.","Debajo, a lápiz, una dedicatoria: «Per a la Núria. Et vaig trobar.»"]
+   "Alba entregó «Cases Buides» en marzo. Doce copias en papel baritado. La última es la puerta en arco de Mas Rovira, tapiada.","Debajo, a lápiz, una dedicatoria: «Per a la Núria. Et vaig trobar.»"].concat(S.v&&S.v.falsa!==RIGHT.falsa?["Durante meses, Alba siguió soñando que Núria le escribía. Nadie le explicó del todo quién había estado al otro lado."]:[],S.v&&S.v.cubre!==RIGHT.cubre?["La coartada falsa de Montse nunca llegó al juzgado. Ella no se lo ha perdonado."]:[],S.cb.length===6?["En la exposición de fin de curso, junto a las doce fotos, había una tarjeta: «Gràcies a l'agent "+esc(S.name)+", que va mirar les meves fotos de veritat.»"]:[])
   :kind==="late"?["Sergi Valls fue detenido, pero no habló.","Sin saber dónde buscar, los equipos tardaron cuatro días más en llegar a Mas Rovira.","Alba sobrevivió. Por muy poco.","Te faltó una pieza: el lugar."]
   :["El caso de Alba Serra no se resolvió.","Sergi Valls siguió abriendo su laboratorio cada mañana. Siguió llevando flores a casa de Montse.","Te equivocaste de culpable."];
   const rank=kind==="good"&&okk===6&&okt>=5&&S.hints<=10?"INSPECTOR/A":kind==="good"?"SARGENTO":"AGENTE EN PRÁCTICAS";
-  e.innerHTML=`<div class="in">${L.map(l=>`<div class="ln">${l}</div>`).join("")}<div class="ln big">ALBA <span>NO CONTESTA</span></div><div class="ln stats">HOJA FINAL: ${okk}/6 · CRONOLOGÍA: ${okt}/6 · PISTAS: ${S.hints} · ERRORES: ${S.wrong} · REVELADOS: ${Object.keys(S.learned).length}/4 · TIEMPO: ${Math.floor(sec/60)} min<br>AGENTE: ${esc(S.name.toUpperCase())} · RANGO: ${rank}</div><div class="ln stats">Un juego de Marc Fernández González</div><div class="ln btns"><button data-again>Jugar otra vez</button></div></div>`;
+  e.innerHTML=`<div class="in">${L.map(l=>`<div class="ln">${l}</div>`).join("")}<div class="ln big">ALBA <span>NO CONTESTA</span></div><div class="ln stats">HOJA FINAL: ${okk}/6 · CRONOLOGÍA: ${okt}/6 · PISTAS: ${S.hints} · ERRORES: ${S.wrong} · REVELADOS: ${Object.keys(S.learned).length}/4 · TIEMPO: ${Math.floor(sec/60)} min<br>AGENTE: ${esc(S.name.toUpperCase())} · RANGO: ${rank}</div><div class="ln stats">Un juego de Marc Fernández González</div><div class="ln crd"><div class="crs">${["01_alba","05_montse","03_pol","02_iker","55_jordi_pujol","59_eric","57_rosa","04_sergi","06_nuria"].map(x=>`<img src="${IMG(x)}">`).join("")}</div><p>Alba no contesta</p><small>Historia, diseño y dirección</small><b>Marc Fernández González</b><small>Cases Buides encontradas: ${S.cb.length}/6</small></div><div class="ln btns"><button data-again>Jugar otra vez</button></div></div>`;
   $("[data-again]",e).onclick=()=>location.reload();$$(".ln",e).forEach((l,i)=>setTimeout(()=>{l.classList.add("show");l.style.opacity=1;l.scrollIntoView({behavior:"smooth",block:"center"})},800+i*3200));if(kind==="good")SND.fx.win();else SND.fx.thud()}
 };
 
@@ -2319,19 +2360,19 @@ const OP={left:75,tick:null,i:0,nuriaOK:false,
   {img:"12_interior",q:"Dentro. Planta baja vacía. Huele a humedad y a gasoil. ¿Dónde está?",o:[["Arriba, en el primer piso",0,"Arriba no hay nadie. Solo palomas."],["En el pozo de detrás",0,"Los perros se vuelven locos junto al pozo. Pero ahí no está Alba. Ahí… hay otra cosa."],["En la bodega: la puerta de abajo",1,"La puerta de abajo. Candado nuevo. ¡Palanca!"],["En la era",0,"La era está vacía."]]}],
  start(nuriaOK){OP.nuriaOK=nuriaOK;OP.left=S.mode==="historia"?120:S.mode==="inspector"?55:75;OP.i=0;
   say(["El juez firma.",{pause:1500},"Mientras salimos, el otro equipo entra en Foto Valls.",{img:"65_cuarto_oscuro_registro",cap:"Foto Valls · cuarto oscuro · registro"},"Trozos de negativo en la papelera. Uno encaja con el hueco del carret 7. Y en el tendedero… fotos de Alba. Por la calle. Desde lejos.",{img:"66_movil_cajon",cap:"Cajón del cuarto oscuro"},"Un Samsung Galaxy S5 con la pantalla rota. Instagram abierto: nuria.c.p. Y una llave vieja.","Y en el almacén, una alfombra enrollada con una mochila dentro. La de Núria. Su cámara todavía tiene un carrete a medias.","Eso es lo que Alba vio el 15: Sergi subiendo a Mas Rovira las cosas de Núria, para esconderlas en cuanto Alba empezó a hacer preguntas.","Y Pujol, con su abogado, por fin habla.","«Cada setmana hi pujava de nit una Kangoo igual que la meva. El divendres la vaig seguir. Va entrar al Mas Rovira amb els llums apagats. Un home va baixar un bult cap a la porta de baix, la del celler. Vaig tenir por. Vaig marxar.»",{pause:1200},"…","Montse acaba de llamar a Sergi. Le ha avisado.","Sergi ha salido de casa con la Kangoo. Hacia el norte.","Te necesito ahora. Rápido.",{fn:()=>OP.card()}])},
- bar(){let t=$("#optimer");if(!t){t=h("div",{id:"optimer"});document.body.appendChild(t)}t.innerHTML=`⏱ SERGI LLEGA EN <b>${Math.max(0,Math.ceil(OP.left))}s</b>`;t.classList.toggle("crit",OP.left<=15)},
+ bar(){if(!OP._m){OP._m=1;SND.startMusic(4)}let t=$("#optimer");if(!t){t=h("div",{id:"optimer"});document.body.appendChild(t)}t.innerHTML=`⏱ SERGI LLEGA EN <b>${Math.max(0,Math.ceil(OP.left))}s</b>`;t.classList.toggle("crit",OP.left<=15)},
  card(){const d=OP.D[OP.i];let c=$("#opcard");if(c)c.remove();c=h("div",{id:"opcard"},`<div class="opin"><img src="${IMG(d.img)}"><div class="opq">${esc(d.q)}</div><div class="opo">${d.o.map((o,k)=>`<button data-o="${k}">${esc(o[0])}</button>`).join("")}</div><div class="opfb"></div></div>`);document.body.appendChild(c);OP.bar();
   clearInterval(OP.tick);OP.tick=setInterval(()=>{OP.left-=.25;OP.bar();if(OP.left<=0)OP.fail()},250);
   $$("[data-o]",c).forEach(bt=>bt.onclick=()=>{const o=d.o[+bt.dataset.o];addMsg("me",o[0]);
-   if(o[1]){SND.fx.unlock();clearInterval(OP.tick);c.remove();OP.i++;say([o[2]],()=>{if(OP.i<OP.D.length)OP.card();else OP.win()})}
+   SND.fx.radio();if(o[1]){SND.fx.unlock();clearInterval(OP.tick);c.remove();OP.i++;say([o[2]],()=>{if(OP.i<OP.D.length)OP.card();else OP.win()})}
    else{SND.fx.bad();S.wrong++;OP.left-=15;bt.disabled=true;$(".opfb",c).textContent=o[2]+" (−15 s)";c.querySelector(".opin").classList.add("shake");setTimeout(()=>c.querySelector(".opin").classList.remove("shake"),450);OP.bar();if(OP.left<=0)OP.fail()}})},
  win(){clearInterval(OP.tick);const t=$("#optimer");if(t)t.remove();S.op="win";
-  say([{img:"19_fotograma18",cap:"Fotograma 18 del carret 7, positivado por la policía científica"},{vid:"rescate_bodycam",cap:"Cámara corporal · agente 4471 · Mas Rovira · 23:14"},"LA TENEMOS. Viva. En la bodega.",{pause:1200},"Faros en el camino. Una Kangoo sin luces. Le esperan dos patrullas.","Sergi Valls, detenido a cuatrocientos metros de su masía.",OP.nuriaOK?"Y los perros han marcado detrás de la casa. Junto al viejo pozo.":"Los perros siguen marcando algo detrás de la masía…",{pause:1500},OP.nuriaOK?"Creo que también hemos encontrado a Núria, "+S.name+".":"",{pause:1200},"La primera vez lo dejé marchar. Esta vez no."],()=>later(3500,()=>ENDING.show("good",OP.nuriaOK)))},
+  say([{img:"19_fotograma18",cap:"Fotograma 18 del carret 7, positivado por la policía científica"},{vid:"rescate_bodycam",cap:"Cámara corporal · agente 4471 · Mas Rovira · 23:14"},"LA TENEMOS. Viva. En la bodega.",{pause:1200},"Faros en el camino. Una Kangoo sin luces. Le esperan dos patrullas.","Sergi Valls, detenido a cuatrocientos metros de su masía.",OP.nuriaOK?"Y los perros han marcado detrás de la casa. Junto al viejo pozo.":"Los perros siguen marcando algo detrás de la masía…",{pause:1500},OP.nuriaOK?"Creo que también hemos encontrado a Núria, "+S.name+".":"",{pause:1200},"La primera vez lo dejé marchar. Esta vez no."],()=>later(3500,()=>EXP.epilogue("good",()=>ENDING.show("good",OP.nuriaOK))))},
  fail(){if(S.op)return;S.op="fail";clearInterval(OP.tick);const c=$("#opcard");if(c)c.remove();const t=$("#optimer");if(t)t.remove();SND.fx.thud();
-  say(["Faros en el camino. Es la Kangoo.","Ha llegado antes que nosotros.",{pause:1500},"…","Ha abierto la bodega y ha salido corriendo monte arriba al ver las luces.","Alba está viva. Pero él se ha escapado."],()=>later(3000,()=>ENDING.show("huida",OP.nuriaOK)))}};
+  say(["Faros en el camino. Es la Kangoo.","Ha llegado antes que nosotros.",{pause:1500},"…","Ha abierto la bodega y ha salido corriendo monte arriba al ver las luces.","Alba está viva. Pero él se ha escapado."],()=>later(3000,()=>EXP.epilogue("huida",()=>ENDING.show("huida",OP.nuriaOK))))}};
 ENDING.showHuida=function(nuriaOK){const e=$("#ending");e.style.display="block";const sec=Math.round((Date.now()-S.t0)/1000);const [okk,okt]=S.score;
  const L=[`<img src="${IMG("64_patrulla")}" class="endimg">`,"A las 23:20 del sábado 28, los Mossos entraron en Mas Rovira.","Alba Serra estaba en la bodega. Viva. Sergi había llegado tres minutos antes.","Sergi Valls huyó por el bosque. Lo detuvieron cuatro días después, en un área de servicio cerca de La Jonquera.",nuriaOK?"Detrás de la masía, junto al pozo, encontraron los restos de Núria Casals.":"Detrás de la masía, los perros marcaron un punto. Tardaron dos semanas en saber que era Núria.","Alba tardó meses en volver a coger una cámara.","Lo resolviste. Pero en la noche final te faltaron unos segundos."];
- e.innerHTML=`<div class="in">${L.map(l=>`<div class="ln">${l}</div>`).join("")}<div class="ln big">ALBA <span>NO CONTESTA</span></div><div class="ln stats">HOJA FINAL: ${okk}/6 · CRONOLOGÍA: ${okt}/6 · PISTAS: ${S.hints} · ERRORES: ${S.wrong} · TIEMPO: ${Math.floor(sec/60)} min<br>AGENTE: ${esc(S.name.toUpperCase())} · RANGO: CABO</div><div class="ln stats">Un juego de Marc Fernández González</div><div class="ln btns"><button data-again>Jugar otra vez</button></div></div>`;
+ e.innerHTML=`<div class="in">${L.map(l=>`<div class="ln">${l}</div>`).join("")}<div class="ln big">ALBA <span>NO CONTESTA</span></div><div class="ln stats">HOJA FINAL: ${okk}/6 · CRONOLOGÍA: ${okt}/6 · PISTAS: ${S.hints} · ERRORES: ${S.wrong} · TIEMPO: ${Math.floor(sec/60)} min<br>AGENTE: ${esc(S.name.toUpperCase())} · RANGO: CABO</div><div class="ln stats">Un juego de Marc Fernández González</div><div class="ln crd"><div class="crs">${["01_alba","05_montse","03_pol","02_iker","55_jordi_pujol","59_eric","57_rosa","04_sergi","06_nuria"].map(x=>`<img src="${IMG(x)}">`).join("")}</div><p>Alba no contesta</p><small>Historia, diseño y dirección</small><b>Marc Fernández González</b><small>Cases Buides encontradas: ${S.cb.length}/6</small></div><div class="ln btns"><button data-again>Jugar otra vez</button></div></div>`;
  $("[data-again]",e).onclick=()=>location.reload();$$(".ln",e).forEach((l,i)=>setTimeout(()=>{l.classList.add("show");l.style.opacity=1;l.scrollIntoView({behavior:"smooth",block:"center"})},800+i*3200));SND.fx.thud()};
 
 // ---------- GUARDADO ----------
@@ -2341,11 +2382,150 @@ function saveGame(){if(S.ended||!S.started)return;if(Q.length||SOLVING||IBUSY||S
 function loadSave(){try{const v=localStorage.getItem(SAVEKEY);return v?JSON.parse(v):null}catch(e){return null}}
 function clearSave(){try{localStorage.removeItem(SAVEKEY)}catch(e){}}
 function resumeGame(o){const hc=o.hcount||[];delete o.hcount;const el=o.elapsed||0;delete o.elapsed;Object.assign(S,o);S.t0=Date.now()-el;S.dt0=Date.now();S.trans=0;STEPS.forEach((x,i)=>x._h=hc[i]||0);
- REPLAY=true;(S.chat||[]).forEach(([w,it])=>addMsg(w,it));REPLAY=false;addMsg("sys","— Partida recuperada —");
+ EXP.replayLive();EXP.applyTextOpts();SND.startMusic([0,1,1,2,2,2,3,3,3,3][S.ch]||1);REPLAY=true;(S.chat||[]).forEach(([w,it])=>addMsg(w,it));REPLAY=false;addMsg("sys","— Partida recuperada —");
  if(S.flags.login){const l=$("#lock");if(l)l.remove()}
  refreshExp();renderCase();const q=cur();if(q&&q.pre)q.pre();
- say([{pause:700},"Seguimos donde lo dejamos, "+S.name+".",q?"Lo que tenemos pendiente: "+q.t:"Falta la hoja final."],()=>{if(!q&&S.flags.final)appExp("final");else appExp("dil")})}
+ EXP.drawBell();EXP.drawBatt();EXP.step();say([{pause:700},"Seguimos donde lo dejamos, "+S.name+".",q?"Lo que tenemos pendiente: "+q.t:"Falta la hoja final."],()=>{if(!q&&S.flags.final)appExp("final");else appExp("dil")})}
 setInterval(saveGame,4000);
+
+// ===================== EXPERIENCIA: portátil vivo, Vidal viva, cine, cierre =====================
+S.live=S.live||[];S.reacted=S.reacted||{};S.cb=S.cb||[];S.nudged=S.nudged||{};S.stepT=Date.now();
+const busyNow=()=>Q.length||SOLVING||IBUSY||S.trans||S.ended;
+const nowT=()=>clock();
+const CHDATE=["","2026-11-26","2026-11-26","2026-11-27","2026-11-27","2026-11-27","2026-11-27","2026-11-28","2026-11-28","2026-11-28"];
+
+// ---------- subtítulos de los mensajes nuevos ----------
+[["dijous a les 7 a la plaça. portem espelmes i fotos de l'Alba","el jueves a las 7 en la plaza. traemos velas y fotos de Alba"],["jo porto la foto del festival 🖤","yo llevo la foto del festival 🖤"],
+ ["alba sé que no ho llegiràs","alba sé que no lo leerás"],["però si algun dia ho llegeixes: ho sento. de tot.","pero si algún día lo lees: lo siento. por todo."],
+ ["Avui he posat el teu plat a taula. No sé per què.","Hoy he puesto tu plato en la mesa. No sé por qué."],
+ ["alba ja els he dit tot","alba ya se lo he contado todo"],["perdona'm per no venir. perdona'm","perdóname por no ir. perdóname"],
+ ["qui ets","quién eres"],["sé que no ets l'alba","sé que no eres alba"],["deixa el portàtil","deja el portátil"],["si continues, ella no tornarà","si sigues, ella no volverá"],
+ ["Perdona'm, filla. Perdona'm.","Perdóname, hija. Perdóname."],["som més de 300 a la plaça. et trobarem, alba 🕯️","somos más de 300 en la plaza. te encontraremos, alba 🕯️"],
+ ["hola","hola"],["sóc l'Alba","soy Alba"],["la sargento Vidal m'ha donat el teu número. diu que et dius {name}","la sargento Vidal me ha dado tu número. dice que te llamas {name}"],
+ ["diu que vas ser tu qui va trobar el fotograma 18. i la foto fosca. i la pentax","dice que fuiste tú quien encontró el fotograma 18. y la foto oscura. y lo de la pentax"],
+ ["no sé com es diu això que sento. però gràcies","no sé cómo se llama esto que siento. pero gracias"],
+ ["ahir vam enterrar la Núria. la tieta va voler que hi hagués una càmera a sobre del taüt","ayer enterramos a Núria. la tía quiso que hubiera una cámara encima del ataúd"],
+ ["encara busquen la Núria. però ara sabem on mirar","todavía buscan a Núria. pero ahora sabemos dónde mirar"],
+ ["la Mixa ja torna a menjar","la Mixa ya vuelve a comer"],["quan entregui Cases Buides, la primera còpia és per a tu 📷","cuando entregue Cases Buides, la primera copia es para ti 📷"],
+ ["he vist que vas trobar totes les meves fotos. totes sis. ets més tossut/da que jo","he visto que encontraste todas mis fotos. las seis. eres más cabezota que yo"],
+ ["encara no dormo gaire. però dormo","todavía no duermo mucho. pero duermo"]
+].forEach(([c,e])=>TR[trk(c)]=e);
+
+// ---------- 1. CAMPANA DE NOTIFICACIONES ----------
+function bellCount(){return NOTIF.length-(S.seenN||0)}
+function drawBell(){const b=$("[data-bell]");if(!b)return;const n=Math.max(0,bellCount());b.innerHTML=n?`🔔 <b>${n}</b>`:"🔔";b.classList.toggle("has",n>0);b.classList.toggle("pulse",n>0&&!!S.flags.login)}
+const _nc=notifCenter;notifCenter=function(){S.seenN=NOTIF.length;drawBell();_nc()};
+
+// ---------- 2. PORTÁTIL VIVO ----------
+const LIVE=[
+ {id:"clase1",at:"ultimo",delay:45,chat:"grup",msgs:[{f:"Laia",i:"dijous a les 7 a la plaça. portem espelmes i fotos de l'Alba"},{f:"Marta",i:"jo porto la foto del festival 🖤"}],who:"Foto 2n 📷"},
+ {id:"pol1",at:"furgo",delay:35,chat:"pol",msgs:[{i:"alba sé que no ho llegiràs"},{i:"però si algun dia ho llegeixes: ho sento. de tot."}],who:"Pol"},
+ {id:"mama1",at:"iker2020",delay:30,chat:"mama",msgs:[{i:"Avui he posat el teu plat a taula. No sé per què."}],who:"Mama ❤️"},
+ {id:"iker1",at:"rosa_sabe",delay:40,chat:"iker",msgs:[{i:"alba ja els he dit tot"},{i:"perdona'm per no venir. perdona'm"}],who:"Iker 🦖"},
+ {id:"fake",at:"pareja",delay:6,ig:1,msgs:[{i:"qui ets"},{i:"sé que no ets l'alba"},{i:"deixa el portàtil"},{i:"si continues, ella no tornarà"}],who:"nuria.c.p",big:1},
+ {id:"mama2",at:"bus",delay:25,chat:"mama",msgs:[{i:"Perdona'm, filla. Perdona'm."}],who:"Mama ❤️"},
+ {id:"clase2",at:"matricula",delay:30,chat:"grup",msgs:[{f:"Laia",i:"som més de 300 a la plaça. et trobarem, alba 🕯️"}],who:"Foto 2n 📷"}
+];
+function applyLive(e,t){const d=CHDATE[S.ch]||"2026-11-28";
+ if(e.ig){if(!IGDM.some(m=>m.live===e.id)){if(IGDM.filter(m=>m.d).pop().d!==d)IGDM.push({d,live:e.id});e.msgs.forEach(m=>IGDM.push(Object.assign({t,live:e.id},m)))}return}
+ const c=CHATS.find(x=>x.id===e.chat);if(!c||c.msgs.some(m=>m.live===e.id))return;const lastD=c.msgs.filter(m=>m.d).pop();if(!lastD||lastD.d!==d)c.msgs.push({d,live:e.id});
+ e.msgs.forEach(m=>c.msgs.push(Object.assign({t,u:1,live:e.id},m)))}
+function fireLive(e){if(S.live.includes(e.id)||S.ended)return;const t=nowT();S.live.push(e.id);(S.liveT=S.liveT||{})[e.id]=t;applyLive(e,t);
+ const txt=e.ig?"nuria.c.p te ha enviado un mensaje.":e.msgs.length>1?e.msgs.length+" mensajes nuevos":e.msgs[0].i;
+ NOTIF.unshift({app:e.ig?"instagram":"whatsapp",who:e.who,d:"ahora · "+t,txt});drawBell();
+ const wa=OS.wins.wa;if(wa&&wa._d)wa._d();const br=OS.wins.browser;if(br&&br._go&&e.ig&&S.flags.iglog)br._go("instagram.com/direct/nuria.c.p");
+ if(e.big){SND.fx.sting();document.body.classList.add("glitchy");setTimeout(()=>document.body.classList.remove("glitchy"),900);
+  notify({icon:"instagram",title:"Instagram · nuria.c.p",text:"está escribiendo…",red:true,onclick:()=>openApp("browser","instagram.com/direct/nuria.c.p")});
+  setTimeout(()=>{notify({icon:"instagram",title:"nuria.c.p",text:"sé que no ets l'alba",red:true,onclick:()=>openApp("browser","instagram.com/direct/nuria.c.p")});
+   say([{pause:600},"…","¿Lo estás viendo?","Está escribiendo AHORA. Desde esa cuenta.","Sabe que tenemos el portátil. Alguien se lo ha contado.","No contestes. Si se asusta, lo paga Alba.","Sigue. Rápido."])},2200);return}
+ SND.fx.imsg();notify({icon:e.ig?"instagram":"whatsapp",title:e.who,text:txt+(SUBON()&&tr(e.msgs[0].i)&&e.msgs.length===1?" — "+tr(e.msgs[0].i):""),onclick:()=>e.ig?openApp("browser","instagram.com/direct/nuria.c.p"):openApp("whatsapp",e.chat)});
+ if(Math.random()<.7)setTimeout(()=>{if(!busyNow())say([pick(["Le siguen escribiendo. Como si fuera a contestar.","Cada mensaje que le llega a ese chat me pesa más.","Esto es lo que no sale en los informes."])])},4000)}
+let liveTimers=[];
+function scheduleLive(){liveTimers.forEach(clearTimeout);liveTimers=[];const q=cur();if(!q)return;
+ LIVE.filter(e=>e.at===q.id&&!S.live.includes(e.id)).forEach(e=>liveTimers.push(setTimeout(()=>{if(cur()&&cur().id===e.at)fireLive(e)},e.delay*1000)))}
+function replayLive(){LIVE.filter(e=>S.live.includes(e.id)).forEach(e=>{const t=(S.liveT||{})[e.id]||"—";applyLive(e,t);NOTIF.unshift({app:e.ig?"instagram":"whatsapp",who:e.who,d:t,txt:e.ig?"nuria.c.p te ha enviado un mensaje.":e.msgs[0].i})})}
+
+// batería
+let batt=61;function drawBatt(){const b=$("[data-batt]");if(!b)return;b.textContent=S.flags.plugged?"🔌 100%":`🔋 ${batt}%`;b.classList.toggle("low",!S.flags.plugged&&batt<=10)}
+function plug(){if(S.flags.plugged)return;S.flags.plugged=1;SND.fx.unlock();$("#dim")&&$("#dim").remove();drawBatt();notify({icon:"finder",title:"Batería",text:"Conectado a la corriente. Cargando."})}
+setInterval(()=>{if(!S.flags.login||S.flags.plugged||S.ended)return;if(S.ch>=3&&batt>9)batt=Math.max(9,batt-4);drawBatt();
+ if(batt<=9&&!S.flags.battWarn){S.flags.battWarn=Date.now();SND.fx.alarm();notify({icon:"finder",title:"Batería baja (9 %)",text:"Conecta el Mac a la corriente o entrará en reposo. Haz clic aquí o en el icono de la batería.",red:true,onclick:plug})}
+ if(S.flags.battWarn&&Date.now()-S.flags.battWarn>100000&&!$("#dim")){const d=h("div",{id:"dim"},`<div>🔋 Batería baja · la pantalla se ha atenuado<br><button>🔌 Conectar el cargador</button></div>`);$("#desktop").appendChild(d);$("button",d).onclick=plug}},20000);
+
+// ---------- 3. VIDAL VIVA ----------
+const OPENREACT={
+ "img:35_mixa":[1,"La gata que la espera en la puerta. Montse dice que no ha comido desde el viernes."],
+ "img:09_cumple":[1,"Diecinueve velas. Agosto de este año. Parece tan contenta…"],
+ "chat:pol":[1,"Lee despacio. Así escribe alguien que necesita controlar."],
+ "chat:valls":[2,"Muy atento, el señor Valls. Con todos sus clientes, supongo."],
+ "note:nuria":[5,"Hizo en tres semanas lo que nosotros no hicimos en dos años. Me cuesta leerlo."],
+ "note:ella":[5,"«Necessito creure-la.» Esa frase me la voy a llevar a casa."],
+ "web:diarimontseny.cat/nuria-casals":[1,"Ese artículo lo leí cien veces en 2024. Esperando que alguien llamara."],
+ "img:53_cartell_nuria":[1,"Esos carteles los pegué yo también. Con Montse. Con Rosa. Y con Sergi."],
+ "img:63_pujol_crida":[3,"Un hombre con un bastón gritando a una chica de diecinueve años. Me lo apunto."],
+ "img:58_hab_nuria":[6,"Dos años y la cama sigue sin deshacer."],
+ "img:61_nuria_anden":[5,"Mírala. Parece ella. Por eso funcionó."],
+ "img:24_iker_cctv":[4,"Se juega los últimos treinta euros mientras su amiga… No. No voy a juzgarle. Todavía."],
+ "img:60_eric_nuria_2024":[6,"Esa foto estaba en mi corcho. Dos años. Al lado de mi ordenador."],
+ "img:51_oscura_2047":[8,"Casi negra. Pero tú sabes sacar cosas de la oscuridad, ¿no?"],
+ "img:19b_contactos_movil":[8,"La hoja de contactos ANTES de que alguien cortara el 18. Alba era lista."]};
+function react(e){if(!S.started||!S.flags.login||S.ended)return;const r=OPENREACT[e];if(!r||S.reacted[e]||S.ch<r[0])return;S.reacted[e]=1;
+ setTimeout(()=>{if(!busyNow())say([r[1]])},900)}
+// empujón si te atascas
+setInterval(()=>{if(!S.started||S.ended||busyNow()||S.mode==="inspector")return;const q=cur();if(!q)return;
+ const idle=(Date.now()-S.stepT)/1000;const n=S.nudged[q.id]||0;
+ if((n===0&&idle>210)||(n===1&&idle>480)){S.nudged[q.id]=n+1;q._h=Math.max(q._h||0,n+1);refreshExp();
+  say([pick(n?["Sigo aquí. Vamos a mirarlo juntos.","Respira. Mira otra vez lo que tenemos."]:["¿Cómo vas? Te veo dándole vueltas.","Llevas un rato con esto. Te dejo una idea.","Oye, a veces hay que mirar en otro sitio."]),q.hints[n],"(Esta pista no te cuenta como pista usada.)"])}},15000);
+
+// ---------- 4. CINE ----------
+const MOOD=[0,1,1,2,2,2,3,3,3,3];
+const STAMPS=[[1,"pol","DETENIDO","red"],[2,"pol","COARTADA A MEDIAS","amber"],[3,"pujol","SOSPECHOSO","red"],[4,"iker","MINTIÓ","amber"],[4,"sergi","¿PRESTAMISTA?","amber"],[5,"nuria","NO ES ELLA","red"],
+ [6,"eric","DETENIDO","red"],[6,"rosa","SOSPECHOSA","amber"],[7,"montse","COARTADA FALSA","red"],[7,"rosa","DESCARTADA","grey"],[7,"sergi","SOSPECHOSO","red"],[8,"sergi","MINTIÓ ×4","red"],[8,"pol","21:12 · TERRASSA","grey"],[8,"iker","21:12 · TREN","grey"],[8,"eric","21:12 · PARADA","grey"],[8,"pujol","21:12 · SU CASA","grey"]];
+function board(ch,next){if(S.ended)return next();SND.fx.thud();const who=[["pol","03_pol","Pol"],["pujol","55_jordi_pujol","Pujol"],["iker","02_iker","Iker"],["eric","59_eric","Èric"],["rosa","57_rosa","Rosa"],["montse","05_montse","Montse"],["sergi","04_sergi","Sergi"],["nuria","06_nuria","«Núria»"]];
+ const st=k=>STAMPS.filter(s=>s[0]<=ch&&s[1]===k).pop();
+ const o=h("div",{id:"board"},`<div class="bdin"><small>FIN DEL CAPÍTULO ${ch} · ${esc(CHAP[ch].n.toUpperCase())}</small><h2>Lo que sabemos</h2><div class="bdg">${who.map(([k,img,n])=>{const s=st(k);const fresh=s&&s[0]===ch;return `<div class="bdp ${s?"":"unk"}"><img src="${IMG(img)}"><span>${n}</span>${s?`<b class="stamp ${s[3]} ${fresh?"fresh":""}">${s[2]}</b>`:""}</div>`}).join("")}</div><p>${esc(STEPS.filter(x=>x.ch===ch).pop().sum)}</p><button>Continuar ▸</button></div>`);
+ document.body.appendChild(o);$$(".stamp.fresh",o).forEach((s,i)=>setTimeout(()=>{s.classList.add("in");SND.fx.thud()},900+i*500));
+ const go=()=>{o.classList.add("out");setTimeout(()=>{o.remove();next()},500)};$("button",o).onclick=go}
+
+// ---------- 5. CIERRE ----------
+const CB=["11_masia","46_otra_masia","43_bici","44_zapatos","45_aldaba","12_interior"];
+function collect(id){if(!CB.includes(id)||S.cb.includes(id)||!S.flags.login)return;S.cb.push(id);SND.fx.unlock();
+ const t=h("div",{class:"learn"},`<b>⌂ Cases Buides · ${S.cb.length}/6</b><p>Has encontrado una foto del proyecto de Alba.${S.cb.length===6?" ¡Las tienes todas!":" Hay más escondidas por el portátil."}</p>`);document.body.appendChild(t);setTimeout(()=>t.classList.add("out"),6000);setTimeout(()=>t.remove(),6600);
+ if(S.cb.length===6)setTimeout(()=>{if(!busyNow())say(["Has encontrado las seis fotos de su proyecto.","Cuando la encontremos, se las enseñaré. Le va a gustar saber que alguien las miró de verdad."])},1500);refreshExp()}
+function epilogue(kind,next){const nuriaOK=S.v&&S.v.nuria===RIGHT.nuria;const L=["hola","sóc l'Alba","la sargento Vidal m'ha donat el teu número. diu que et dius {name}"];
+ if(kind==="good")L.push("diu que vas ser tu qui va trobar el fotograma 18. i la foto fosca. i la pentax","no sé com es diu això que sento. però gràcies");else L.push("encara no dormo gaire. però dormo","no sé com es diu això que sento. però gràcies");
+ L.push(nuriaOK?"ahir vam enterrar la Núria. la tieta va voler que hi hagués una càmera a sobre del taüt":"encara busquen la Núria. però ara sabem on mirar","la Mixa ja torna a menjar");
+ if(S.cb.length===6)L.push("he vist que vas trobar totes les meves fotos. totes sis. ets més tossut/da que jo");L.push("quan entregui Cases Buides, la primera còpia és per a tu 📷");
+ const o=h("div",{id:"epi"},`<div class="epcard"><small>TRES SEMANAS DESPUÉS</small><div class="ephd"><img src="${IMG("01_alba")}"><div><b>Alba</b><span data-st>en línea</span></div></div><div class="epm"></div><button style="display:none">Ver el final ▸</button></div>`);
+ document.body.appendChild(o);SND.stopMusic();const box=$(".epm",o);let i=0;
+ const step=()=>{if(i>=L.length){$("[data-st]",o).textContent="en línea";$("button",o).style.display="block";return}$("[data-st]",o).textContent="escribiendo…";
+  setTimeout(()=>{const s=L[i++].replace("{name}",S.name);const m=h("div",{class:"epb"});m.innerHTML=`${esc(s)}${SUBON()?`<span class="sub">${esc((tr(L[i-1])||"").replace("{name}",S.name))}</span>`:""}<i>${["10:41","10:41","10:42","10:42","10:43","10:43","10:44","10:44","10:45"][i-1]||"10:45"}</i>`;box.appendChild(m);box.scrollTop=1e6;SND.fx.imsg();setTimeout(step,700)},900+s0(L[i]))};
+ const s0=x=>Math.min(2200,x.length*28);setTimeout(step,1800);$("button",o).onclick=()=>{o.classList.add("out");setTimeout(()=>{o.remove();next()},600)}}
+
+// opciones de texto
+function applyTextOpts(){document.body.classList.toggle("bigtext",S.fsize==="big")}
+
+// ---------- ganchos ----------
+const EXP={on(e){react(e);if(e.startsWith("img:"))collect(e.slice(4));if(e==="login"){drawBell();setTimeout(drawBell,500)}},
+ step(){S.stepT=Date.now();scheduleLive()},chapter(n){SND.startMusic(MOOD[n]||1);this.step()},board,epilogue,replayLive,drawBell,drawBatt,plug,applyTextOpts};
+
+// ---------- CINE ----------
+const CHIMG=[null,"33_habitacion","47_pol_coche","56_furgo_pujol","24_iker_cctv","61_nuria_anden","58_hab_nuria","36_ventana","31_cuarto_oscuro","64_patrulla"];
+function cineCard(n,done){const c=CHAP[n];const o=h("div",{class:"cine"},`<div class="cbg" style="background-image:url(${IMG(CHIMG[n])})"></div><div class="grain"></div><div class="lb t"></div><div class="lb b"></div><div class="ctx"><small>CAPÍTULO ${n} / ${NCH}</small><b>${esc(c.n)}</b><span>${esc(c.d)} · ${Math.floor(c.t/60)}:${String(c.t%60).padStart(2,"0")}</span><em>${esc(c.sub)}</em></div>`);
+ document.body.appendChild(o);SND.fx.sting();setTimeout(()=>o.classList.add("on"),30);const end=()=>{if(o._d)return;o._d=1;o.classList.add("out");setTimeout(()=>{o.remove();done&&done()},900)};o.onclick=end;setTimeout(end,5200)}
+const REVEAL={lab:["51_oscura_2047","20:47. Alba sigue dentro. Él sigue detrás del mostrador.",1],movil:["15_mostrador","21:10. Alguien borra un vídeo con el móvil de Alba."],matricula:["19_fotograma18_raw","Fotograma 18. 3482 NLZ."],viva:["61_nuria_anden","14 de octubre de 2024. Cinco días antes."],creacion:["14_lab","28 de octubre. Wi-Fi de clientes de Foto Valls."],ip:["36_ventana","La cuenta escribía desde dentro de la casa."]};
+function cineFlash(id){const r=REVEAL[id];if(!r)return;const o=h("div",{class:"cine flash"},`<div class="cbg" style="background-image:url(${IMG(r[0])});${r[2]?"filter:brightness(3.2) contrast(1.2) grayscale(.3)":""}"></div><div class="grain"></div><div class="lb t"></div><div class="lb b"></div><div class="ctx"><em>${esc(r[1])}</em></div>`);
+ document.body.appendChild(o);SND.fx.reveal();setTimeout(()=>o.classList.add("on"),30);const end=()=>{o.classList.add("out");setTimeout(()=>o.remove(),900)};o.onclick=end;setTimeout(end,3600)}
+function coldOpen(done){const o=h("div",{class:"cold"},`<div class="grain"></div><div class="lb t"></div><div class="lb b"></div><div class="cst"></div><button class="skip">Saltar ▸</button>`);document.body.appendChild(o);
+ const st=$(".cst",o);let k=0,stop=false;const rain=SND.bg?SND.bg("rain"):()=>{};
+ const shots=[[0,`<p class="cap">Vallcorba · viernes 20 de noviembre</p>`,3200],[0,`<div class="shot" style="background-image:url(${IMG("14_lab")})"></div><p class="cap">20:44 · Foto Valls. Casi la hora de cerrar.</p>`,3800],
+  ["flash",`<div class="shot dark" style="background-image:url(${IMG("51_oscura_2047")})"></div><p class="cap">20:47</p>`,2600],
+  [0,`<div class="bub">si no et contesto en una hora, truca'm${sub("si no et contesto en una hora, truca'm")}<small>Alba → Iker · 19:58</small></div>`,3400],
+  ["static",`<p class="big">21:12</p><p class="cap">Última señal del móvil de Alba.</p>`,3400],[0,`<div class="shot" style="background-image:url(${IMG("54_poble_cartell")})"></div><p class="cap">Seis días después.</p>`,3600]];
+ const fin=()=>{if(stop)return;stop=true;try{rain()}catch(e){}o.classList.add("out");setTimeout(()=>{o.remove();done()},800)};$(".skip",o).onclick=fin;
+ const next=()=>{if(stop)return;if(k>=shots.length)return fin();const [fx,html,d]=shots[k++];st.innerHTML=html;st.classList.remove("in");void st.offsetWidth;st.classList.add("in");
+  if(fx==="flash"){SND.fx.click();SND.fx.tick();o.classList.add("white");setTimeout(()=>o.classList.remove("white"),160)}if(fx==="static"){SND.fx.glitch();o.classList.add("noise");setTimeout(()=>o.classList.remove("noise"),700)}if(k===4)SND.fx.imsg();setTimeout(next,d)};setTimeout(next,400)}
+Object.assign(EXP,{cineCard,cineFlash,coldOpen});
 
 // ===================== ARRANQUE, ESCRITORIO Y CHAT DE MOSSOS =====================
 ICONS.whatsapp=sq("gW","#5ef07c","#1faa48",`<path d="M50 20a30 30 0 00-26 45l-4 15 16-4a30 30 0 1014-56z" fill="#fff"/><path d="M40 36c-2 0-4 3-3 7 2 7 9 15 17 18 4 1 7-1 7-3l-1-4-6-2-3 3c-4-2-7-5-9-9l3-3-2-6z" fill="#1faa48"/>`);
@@ -2359,7 +2539,7 @@ const MOS={min:false,tab:"chat",unread(){$("#bl .tabs [data-t=chat] .dot").style
 
 function buildDesktop(){
  $("#screen").innerHTML=`<div id="desktop"><div id="wall"></div>
- <div id="menubar"><span class="m" style="font-size:15px"></span><span class="m app">Finder</span>${["Archivo","Edición","Ver","Ir","Ventana","Ayuda"].map(m=>`<span class="m">${m}</span>`).join("")}<div class="r"><span data-mute style="cursor:pointer">🔊</span><span>📶</span><span>🔋 61%</span><span data-clk style="cursor:pointer" title="Centro de notificaciones"></span></div></div>
+ <div id="menubar"><span class="m" style="font-size:15px"></span><span class="m app">Finder</span>${["Archivo","Edición","Ver","Ir","Ventana","Ayuda"].map(m=>`<span class="m">${m}</span>`).join("")}<div class="r"><span data-mute style="cursor:pointer">🔊</span><span>📶</span><span data-batt style="cursor:pointer" title="Batería">🔋 61%</span><span data-bell class="bell" title="Centro de notificaciones">🔔</span><span data-clk style="cursor:pointer" title="Centro de notificaciones"></span></div></div>
  <div id="icons"></div><div id="dock"></div><div id="notifs"></div>
  <div id="lock"><div class="lkin"><img src="${IMG("01_alba")}"><b>Alba</b><div class="lkrow"><input type="password" placeholder="Introducir contraseña" data-lk><button data-lkgo>➜</button></div><div class="lkhint">Pista: «la càmera de l'avi + l'any que me la va regalar»${sub("la càmera de l'avi + l'any que me la va regalar")}</div><div class="lkerr" data-lkerr></div><small>MacBook Air de Alba</small></div></div>
  <div id="bl"><div class="bh"><span class="shield">${ICONS.mossos}</span><div><b>Mossos · Canal Segur</b><small>Sgt. Laura Vidal · en línea</small></div><div class="x"><button data-min title="Minimizar">–</button></div></div>
@@ -2372,7 +2552,7 @@ function buildDesktop(){
  $$("#icons .dicon").forEach(d=>{d.onclick=()=>{$$("#icons .dicon").forEach(x=>x.classList.remove("on"));d.classList.add("on")};d.ondblclick=()=>icons[+d.dataset.i].fn()});
  $("#dock").innerHTML=DOCK.map(([k,n,ic])=>`<div class="di" data-app="${k}" data-name="${n}">${ICONS[ic]}<span class="badge"></span><span class="tip">${n}</span></div>`).join("");
  $$("#dock .di").forEach(d=>d.onclick=()=>{SND.fx.click();const w=Object.values(OS.wins).filter(w=>w.dataset.app===d.dataset.name).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];setBadge(d.dataset.app,0);if(w){w.style.display="";focusWin(w.dataset.key)}else openApp(d.dataset.app)});
- $("[data-clk]").onclick=()=>{if(S.flags.login)notifCenter()};
+ $("[data-clk]").onclick=()=>{if(S.flags.login)notifCenter()};$("[data-bell]").onclick=()=>{if(S.flags.login)notifCenter()};$("[data-batt]").onclick=()=>{if(S.flags.login)EXP.plug()};
  const lk=$("[data-lk]");const tryLk=()=>{if(!S.started){$("[data-lkerr]").textContent="Habla primero con la sargento Vidal (chat de la derecha).";return}const v=norm(lk.value).replace(/[^a-z0-9]/g,"");if(v==="pentax2022"||v==="pentaxk10002022"){SND.fx.unlock();$("#lock").classList.add("open");setTimeout(()=>$("#lock").remove(),900);GAME.ev("login")}else{SND.fx.bad();$("#lock .lkin").classList.add("shake");setTimeout(()=>$("#lock .lkin").classList.remove("shake"),500);$("[data-lkerr]").textContent="Contraseña incorrecta";$("#lock .lkhint").style.display="block";lk.select()}};
  lk.onkeydown=e=>{SND.fx.key();if(e.key==="Enter")tryLk()};$("[data-lkgo]").onclick=tryLk;
  $("[data-mute]").onclick=()=>{$("[data-mute]").textContent=SND.toggleMute()?"🔇":"🔊"};
@@ -2396,8 +2576,9 @@ function boot(){const b=$("#boot");b.className="menu";S.mode="detective";
    <button data-m="mode"><i>03</i>Dificultad: <b data-mode>Detective</b></button>
    <button data-m="snd"><i>04</i>Sonido: <b data-snd>Sí</b></button>
    <button data-m="sub"><i>05</i>Subtítulos del catalán: <b data-sub>Sí</b></button>
-   <button data-m="fs"><i>06</i>Pantalla completa</button>
-   <button data-m="cred"><i>07</i>Créditos</button>
+   <button data-m="txt"><i>06</i>Texto: <b data-txt>Normal</b></button>
+   <button data-m="fs"><i>07</i>Pantalla completa</button>
+   <button data-m="cred"><i>08</i>Créditos</button>
   </nav>
   <div class="mfoot">≈ 2–3 h · Se guarda solo · Mejor con auriculares</div>
  </div>
@@ -2424,15 +2605,17 @@ function boot(){const b=$("#boot");b.className="menu";S.mode="detective";
   if(a==="mode")return choose("Dificultad","Elige cómo quieres jugar.",Object.entries(MODES).map(([k,[n,d]])=>({k,n,d,on:S.mode===k})),k=>{S.mode=k;$("[data-mode]",b).textContent=MODES[k][0]});
   if(a==="sub")return choose("Subtítulos del catalán","Los WhatsApp, notas, correos e Instagram de Alba están en catalán, como en la vida real.",[{k:"si",n:"Sí",d:"Traducción al castellano debajo de cada mensaje, nota, documento e imagen con texto.",on:S.subs!==false},{k:"no",n:"No",d:"Todo en el idioma original, sin traducir.",on:S.subs===false}],k=>{S.subs=k==="si";$("[data-sub]",b).textContent=k==="si"?"Sí":"No"});
   if(a==="snd")return choose("Sonido","Música, notificaciones y efectos.",[{k:"si",n:"Sí",d:"Recomendado, mejor con auriculares.",on:!SND.muted},{k:"no",n:"No",d:"Sin ningún sonido.",on:!!SND.muted}],k=>{if((k==="no")!==!!SND.muted)SND.toggleMute();$("[data-snd]",b).textContent=k==="si"?"Sí":"No"});
+  if(a==="txt")return choose("Texto","Velocidad a la que escribe la sargento Vidal y tamaño de la letra.",[{k:"slow",n:"Lento y grande",d:"Vidal escribe despacio y todo el texto se ve más grande.",on:S.tspeed===1.5},{k:"norm",n:"Normal",d:"Recomendado.",on:!S.tspeed||S.tspeed===1},{k:"fast",n:"Rápido",d:"Vidal escribe más deprisa. Para quien lee rápido.",on:S.tspeed===.55}],k=>{S.tspeed={slow:1.5,norm:1,fast:.55}[k];S.fsize=k==="slow"?"big":"n";$("[data-txt]",b).textContent={slow:"Lento y grande",norm:"Normal",fast:"Rápido"}[k];EXP.applyTextOpts()});
   if(a==="fs"){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}return}
   if(a==="cred")return modal(`<h2>Créditos</h2><p><b>Un juego de</b> Marc Fernández González</p><p class="mmut">Todos los personajes, lugares y hechos son ficticios. Vallcorba no existe… o eso dicen.</p>`)};
  const startGame=(sv)=>{const t=h("div",{class:"mintro"},`<pre></pre>`);document.body.appendChild(t);b.classList.add("leaving");
+  if(!sv&&!startGame._cold){startGame._cold=1;t.remove();b.classList.add("leaving");return EXP.coldOpen(()=>startGame(sv))}
   const L=["MOSSOS D'ESQUADRA · UNITAT D'INVESTIGACIÓ","EXPEDIENTE 2611/VCB · DESAPARICIÓN","","Persona: ALBA SERRA PUIG, 19 años","Vista por última vez: viernes 20/11/2026","Días transcurridos: 6","","Material: portátil personal (entregado por la madre)","Analista asignado: tú","","Vallcorba · jueves 26 de noviembre · 19:40"];
   let i=0;const pre=$("pre",t);const step=()=>{if(i<L.length){pre.textContent+=L[i++]+"\n";SND.fx.key();setTimeout(step,i===L.length?1400:230)}else{t.classList.add("out");setTimeout(()=>t.remove(),900);b.style.opacity=0;setTimeout(()=>b.remove(),1000);
    SND.fx.boot();S.t0=Date.now();buildDesktop();$("#rsbar").innerHTML=`<span>MOSSOS D'ESQUADRA · UNITAT D'INVESTIGACIÓ</span><span>EXP. 2611/VCB · ALBA SERRA PUIG</span><span>MODO: ${MODES[S.mode][0].toUpperCase()}</span><span class="grow"></span><span class="rec">ANÁLISIS EN CURSO</span>`;
    if(sv)resumeGame(sv);else GAME.start();setTimeout(()=>$("#blin input").focus(),2000)}};setTimeout(step,500)}
 }
 if(document.readyState==="complete")boot();else addEventListener("load",boot);
-window.__t={saveGame,loadSave,S,STEPS,startChapter,answer,interrogate,appExp,solve,GAME,cur,RIGHT,TL,openApp,openFile,maxWin,OS,busy:()=>(S.trans?1:0)+Q.length+(SOLVING?1:0)+(IBUSY?1:0),OP,refreshExp};
+window.__t={EXP,NOTIF,saveGame,loadSave,S,STEPS,startChapter,answer,interrogate,appExp,solve,GAME,cur,RIGHT,TL,openApp,openFile,maxWin,OS,busy:()=>(S.trans?1:0)+Q.length+(SOLVING?1:0)+(IBUSY?1:0),OP,refreshExp};
 
 }</script></body></html>
