@@ -703,6 +703,54 @@ body.bigtext #blmsgs .bm{font-size:16px;line-height:1.5}body.bigtext .qt{font-si
 .cst .bub{position:relative;background:#005c4b;color:#e9edef;padding:12px 16px;border-radius:12px 0 12px 12px;font-size:20px;max-width:70vw}.cst .bub small{display:block;font-size:12px;color:#9fd;margin-top:6px}
 .cold .skip{position:absolute;right:24px;bottom:calc(12vh + 18px);z-index:4;background:transparent;border:1px solid #666;color:#aaa;padding:7px 14px;border-radius:99px;cursor:pointer}
 .bell{display:inline-flex;align-items:center;gap:3px;line-height:1}.bell.has{background:#ff453a;color:#fff;border-radius:99px;padding:2px 8px;font-size:12px;box-shadow:0 0 0 2px rgba(255,69,58,.35)}.bell.has b{font-weight:700}
+/* ===== v7: corcho, sala, cronología, capítulos y móvil ===== */
+.ck{flex:1;display:flex;flex-direction:column;min-height:0;background:#a9784a;background-image:radial-gradient(rgba(70,38,12,.28) 1px,transparent 1.6px),radial-gradient(rgba(255,226,180,.22) 1px,transparent 1.6px);background-size:9px 9px,13px 13px;color:#2b1a0c;font-family:Inter,system-ui,sans-serif}
+.ckh{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;padding:11px 16px;background:rgba(48,26,9,.82);color:#f7ead6;font-size:13px}.ckh b{font-size:15px}.ckh em{margin-left:auto;font-style:normal;color:#ffd98a}
+.ckm{padding:12px 16px;background:#fff6d8;font-size:14.5px;line-height:1.5;min-height:22px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:2}.ckm .gr{color:#1f7a3e}
+.ckb{flex:1;overflow:auto;position:relative;padding:18px 14px}
+.cks{position:absolute;left:14px;top:18px;pointer-events:none;z-index:3;overflow:visible}.cks path{fill:none;stroke:#c81e14;stroke-width:2.6;filter:drop-shadow(0 2px 1px rgba(0,0,0,.4))}.cks .nw{stroke-dasharray:1200;animation:ckdraw 1s ease-out}@keyframes ckdraw{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
+.ckg{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:22px 16px}
+.ckc{position:relative;background:#fbf7ec;border:0;padding:9px 9px 11px;cursor:pointer;transform:rotate(var(--r));box-shadow:0 5px 12px rgba(40,18,4,.45);text-align:center;transition:transform .15s,box-shadow .15s;color:#2b1a0c;align-self:start}
+.ckc img,.ckc i{display:flex;width:100%;height:82px;object-fit:cover;background:#e6dcc6;font-style:normal;font-size:38px;align-items:center;justify-content:center}.ckc span{display:block;font-size:13px;line-height:1.3;font-weight:600;margin-top:8px}
+.ckc u{position:absolute;left:50%;top:-6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9088,#d0281e 60%);box-shadow:0 3px 4px rgba(0,0,0,.4)}
+.ckc:hover,.ckc:focus-visible{transform:rotate(0) scale(1.04);z-index:2}.ckc.on{transform:rotate(0) scale(1.06);box-shadow:0 0 0 3px #ff453a,0 10px 22px rgba(40,18,4,.6);z-index:2}.ckc.no{animation:shk .4s}
+.ckl{margin-top:26px;background:#fff6d8;padding:14px 16px;box-shadow:0 4px 12px rgba(40,18,4,.35);font-size:14px;line-height:1.5}.ckl h3{margin:0 0 8px;font-size:15px}.ckl div{padding:9px 0;border-top:1px solid #e3d3a4}.ckl b{display:block}
+.cron{position:relative;margin-left:8px}.cron div{display:flex;gap:14px;padding:9px 0 9px 20px;border-left:3px solid #d5cbb6;position:relative;font-size:14px;line-height:1.4;color:#222}.cron div::before{content:"";position:absolute;left:-8px;top:13px;width:13px;height:13px;border-radius:50%;background:var(--c)}.cron b{font-family:var(--mono);color:var(--c);width:48px;flex:none}
+#room{position:fixed;inset:0;z-index:9000;background:#07090d;color:#e8ecf3;font-family:Inter,system-ui,sans-serif;animation:rmin .5s;overflow:auto}#room.out{opacity:0;transition:opacity .4s}@keyframes rmin{from{opacity:0}}
+.rmb{position:fixed;inset:-40px;background:center/cover;filter:blur(26px) brightness(.24) saturate(.6)}.rmi{position:relative;max-width:1060px;min-height:100%;margin:0 auto;padding:20px 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px}
+.rmh{display:flex;align-items:center;gap:22px}.rmh small{display:block;font:600 11px var(--mono);letter-spacing:.14em;color:#8fa3c4}.rmh b{font-size:25px}.rmr{display:flex;align-items:center;gap:7px;margin-left:auto;font-size:13px;color:#aebbd0}.rmr i{width:26px;height:6px;border-radius:4px;background:#2a3446}.rmr i.cu{background:#ffb340}.rmr i.ok{background:#30d158}
+.rmh button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:9px;padding:10px 14px;cursor:pointer;font-size:13.5px}
+.rmf{display:flex;gap:22px;align-items:center}.rmf img{width:190px;height:190px;object-fit:cover;border-radius:12px;box-shadow:0 0 60px rgba(255,214,140,.16);filter:contrast(1.05) saturate(.85)}.rmf.talk{flex:1;justify-content:center}.rmf.talk img{width:min(300px,38vw);height:min(360px,46vh)}
+.rml{flex:1;max-width:560px}.rml p{font:500 21px/1.45 Georgia,serif;margin:0;text-wrap:pretty}.rml small{display:block;margin-top:10px;color:#ffd88a;font-size:15px;line-height:1.45}
+.rmg{display:grid;grid-template-columns:1fr 1.25fr;gap:20px}.rmg h4{margin:0 0 10px;font-size:14px;color:#aebbd0}.rms{display:flex;flex-direction:column}
+.rms button{text-align:left;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);border-radius:11px;color:#fff;padding:13px 15px;margin-bottom:9px;font:italic 16px/1.4 Georgia,serif;cursor:pointer}.rms button .sub{font:13px/1.4 Inter,system-ui;color:#ffd88a;display:block;margin-top:5px}.rms button.on{border-color:#ff453a;background:rgba(255,69,58,.18)}
+.rme{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;max-height:44vh;overflow:auto;padding-right:4px}.rme button{display:flex;gap:10px;align-items:center;text-align:left;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);border-radius:11px;color:#e8ecf3;padding:8px;font-size:13px;line-height:1.35;cursor:pointer}.rme img,.rme i{width:54px;height:54px;border-radius:7px;object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;background:#1c2534;font-style:normal;font-size:25px}.rme button.on{border-color:#ffb340;background:rgba(255,179,64,.17)}
+.rmk{display:flex;align-items:center;gap:16px;margin-top:auto;position:sticky;bottom:0;padding:10px 0;}.phone .rmk{background:linear-gradient(transparent,rgba(7,9,13,.92) 35%)}.rmk span{color:#ff8a80;font-size:13.5px;flex:1}.rmk button{background:#d92b1f;color:#fff;border:0;border-radius:12px;padding:16px 28px;font:800 18px var(--sys);cursor:pointer}.rmk button:disabled{background:#2a3040;color:#7d879a;cursor:default}
+.goroom{display:block;width:100%;margin:10px 0 14px}
+#ending .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.capg{display:grid;gap:8px;max-height:52vh;overflow:auto}.capg button{display:flex;gap:14px;align-items:center;text-align:left;background:#1b1b1f;border:1px solid #3a3a40;border-radius:10px;color:#eee;padding:8px 12px;cursor:pointer;font-size:15px}.capg img{width:74px;height:48px;object-fit:cover;border-radius:6px}.capg small{display:block;color:#a9a59c;margin-top:2px}.capg button:hover{border-color:#ff3b30}
+@media(max-height:860px) and (min-width:761px){.mstamp{margin-bottom:12px}.mtitle{font-size:clamp(44px,10vh,84px);margin-bottom:10px}.msub{margin-bottom:12px;font-size:15px;line-height:1.4}.mnav{margin-bottom:10px}.mnav button{padding-top:5px;padding-bottom:5px;font-size:17px}.mnav button:first-child{font-size:20px}}
+.phone .mwrap{align-items:flex-start;overflow:auto;padding:24px}.phone .mbg{position:fixed}
+.phone #rsbar{display:none}.phone #screen{bottom:0}
+.phone #menubar .m:not(.app){display:none}.phone #menubar .r{gap:12px;white-space:nowrap}.phone #menubar .r [data-clk]{font-size:12px}
+.phone #icons{top:44px;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;right:14px;display:flex!important}
+.phone #dock{left:8px;right:8px;transform:none;overflow-x:auto;overflow-y:hidden;padding:9px 9px 8px;gap:9px;border-radius:18px;scrollbar-width:none;bottom:max(6px,env(safe-area-inset-bottom))}.phone #dock .di{flex:none;width:46px;height:46px}.phone #dock .di:hover{transform:none;margin:0}.phone #dock .tip{display:none!important}
+body:not(.phone) #dock .vd{display:none}
+.phone #dock{z-index:7100}.phone #screen:has(#lock) #dock{left:50%;right:auto;transform:translateX(-50%);overflow:visible}.phone #screen:has(#lock) #dock .di:not(.vd){display:none}.phone #screen:has(#lock) #dock .vd{width:auto;display:flex;align-items:center;gap:10px}.phone #screen:has(#lock) #dock .vd svg{width:42px;height:42px}.phone #screen:has(#lock) #dock .vd .tip{display:block!important;position:static;transform:none;background:none;border:0;font-size:14px;padding:0 8px 0 0}
+.phone .win{left:0!important;top:25px!important;width:100%!important;height:calc(100% - 25px - 76px)!important;border-radius:0;animation:none}.phone .win .tb{height:44px}.phone .lights i{width:18px!important;height:18px!important}.phone .lights{gap:11px!important}.phone .lights i:nth-child(n+2){display:none}.phone .win .rz{display:none}
+.phone .win .tb .t{position:static;flex:1;text-align:left;margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.phone .tbtools{flex:none;white-space:nowrap}.phone .tbtools button{font-size:0;padding:6px 8px}.phone .tbtools button::first-letter{font-size:17px}
+.phone #bl{left:0;right:0;top:25px;bottom:76px;width:auto;height:auto;border-radius:0;z-index:7000}.phone #bl.min{display:none}.phone #bl .x{display:none}.phone #blin input,.phone .qrow input,.phone .qrow select,.phone input,.phone select{font-size:16px}
+.phone #lock{z-index:6900}.phone:not(.chatup) .lkin{margin:0}.phone #notifs{left:10px;right:10px;width:auto}.phone #ncenter{left:8px;right:8px;width:auto}.phone .learn{left:10px;right:10px;width:auto;bottom:90px}
+.phone .exptabs{overflow-x:auto;scrollbar-width:none;padding:8px 8px 0}.phone .exptabs span{flex:none;white-space:nowrap;padding:11px 12px}.phone .exptabs em{display:none}.phone .expb{padding:14px 12px}.phone .qrow{flex-wrap:wrap}.phone .qrow input,.phone .qrow select{flex-basis:100%;min-height:44px;box-sizing:border-box}.phone .qrow .btn{flex:1;min-height:44px}.phone .pk.pkimg .pko{width:calc(50% - 4px);box-sizing:border-box}.phone .pk.pkimg img{width:100%;height:120px}.phone .mtq label,.phone .solf2 label{flex-wrap:wrap}.phone .mtq select,.phone .solf2 select{width:100%;min-height:42px}.phone .gridq th,.phone .gridq td{padding:7px 5px}.phone .gc{min-width:40px;min-height:40px}.phone .ordr button{min-width:40px;min-height:40px}.phone [data-hi]{min-height:42px}
+.phone .wal{width:74px}.phone .wal .wacx,.phone .wal .wasr,.phone .wal .wafi,.phone .wal .walh>*:nth-child(n+2){display:none}.phone .wac{justify-content:center;padding:0}.phone .wam{padding:10px 3%}.phone .wab{max-width:84%}
+.phone .win .body>div:has(>.mlist),.phone .win .body>div:has(>.nlist),.phone .win .body>div:has(>.side){flex-direction:column}.phone .mlist,.phone .nlist{width:auto!important;height:34%;border-right:0;border-bottom:2px solid #111;flex:none}.phone .side{width:auto;display:flex;gap:4px;overflow-x:auto;flex:none;border-right:0;padding:8px}.phone .side h6{display:none}.phone .side .it{white-space:nowrap;padding:10px 12px}.phone .main .row{min-height:44px;align-items:center}.phone .mread,.phone .nbody{flex:1;overflow:auto;padding:16px!important;min-height:0}
+.phone .igside{width:46px;overflow:hidden;padding:12px 4px}.phone .igside span{white-space:nowrap}.phone .iglogo{display:none}
+.phone .iv{flex-direction:column}.phone .ivpic{flex:none;height:46%;touch-action:none}.phone .ivpic .ivstage img{max-width:100vw;max-height:40vh}.phone .ivinfo{width:auto;flex:1;border:0;padding:14px 16px}.phone .ivinfo input[type=range]{width:100%;height:30px}.phone .chs button,.phone .edbtns button{min-height:40px;min-width:44px}.phone .ivhelp{display:none}
+.phone .paperdoc{padding:10px}.phone .pd{padding:18px 16px;overflow-x:auto}.phone .pdh b{font-size:16px}
+.phone .rmi{padding:14px 14px 0;gap:12px}.phone .rmh{flex-wrap:wrap;gap:8px 14px}.phone .rmh b{font-size:19px}.phone .rmh button{width:100%;order:3}.phone .rmf img{width:92px;height:92px}.phone .rmf.talk{flex-direction:column;text-align:center}.phone .rmf.talk img{width:200px;height:230px}.phone .rml{flex:none;max-width:none}.phone .rmf:not(.talk) .rml{flex:1}.phone .rml p{font-size:17px}.phone .rmg{grid-template-columns:1fr}.phone .rme{grid-template-columns:1fr;max-height:none}.phone .rmk button{padding:15px 18px;font-size:16px}
+.phone .objection{font-size:32px;padding:10px 18px}.phone .ckg{grid-template-columns:repeat(2,1fr)}.phone #opcard{inset:0}.phone .bdg{grid-template-columns:repeat(2,1fr)!important}.phone #board{overflow:auto}
+.phone .ivpic .ivstage .ivc{max-width:none!important;max-height:none!important;width:100%!important;height:100%!important}
+.phone #desktop{bottom:0!important;height:100%!important}.phone .ivpic .ivstage{width:fit-content;margin:auto}.phone .ivpic .ivstage img{width:auto;height:auto}
 </style></head><body>
 <div id="boot"></div><div id="screen"></div><div id="countdown"></div><div id="rsbar"></div><div id="ending"></div>
 <script>{
@@ -1520,6 +1568,7 @@ function viewer(id,title,meta){
  st.addEventListener("mousemove",e=>{if(!lupa)return;const el=shown();const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;if(x<0||y<0||x>1||y>1){lens.style.display="none";return}
   lens.style.display="block";const ls=170/s;lens.style.width=lens.style.height=ls+"px";lens.style.left=(e.clientX-r.left)/s-ls/2+"px";lens.style.top=(e.clientY-r.top)/s-ls/2+"px";
   const g=lens.getContext("2d");const nw=proc?cv.width:img.naturalWidth,nh=proc?cv.height:img.naturalHeight;const zoom=3.2*r.width/nw/s;const sw=170/zoom;g.imageSmoothingEnabled=true;g.fillStyle="#000";g.fillRect(0,0,170,170);g.drawImage(el,x*nw-sw/2,y*nh-sw/2,sw,sw,0,0,170,170)});
+ touchPic(pic,st,{get:()=>[s,tx,ty],lupa:()=>lupa,set:(ns,dx,dy)=>{if(ns)s=ns;if(s>1){tx+=dx;ty+=dy}else tx=ty=0;ap()}});
  st.addEventListener("mouseleave",()=>lens.style.display="none");
  $("[data-l]",win).onclick=e=>{lupa=!lupa;e.target.classList.toggle("on",lupa);st.classList.toggle("lupa",lupa);if(!lupa)lens.style.display="none"};
  $("[data-z]",win).onclick=()=>{s=1;tx=ty=0;ap()};
@@ -2283,7 +2332,7 @@ const SUS={pol:()=>L_("polbar")?"Sin coartada entre 22:41 y 23:20. Estuvo frente
  sergi:()=>L_("creacion")?"Creó @nuria.c.p desde su tienda.":L_("nuria_ig")?"Citó a Núria en secreto el día que desapareció.":L_("masia")?"Mas Rovira es suya (herencia).":L_("matricula")?"Su furgoneta está en el fotograma 18.":L_("movil")?"Tenía el móvil de Alba a las 21:10.":L_("lab")?"Mintió: Alba seguía en su tienda a las 20:47.":L_("tres")?"Estaba en casa de Montse las tres noches en que se conectó @nuria.c.p.":L_("deuda")?"Prestamista de Iker. Le perdonó la deuda tras la desaparición.":"Foto Valls. Muy colaborador: pegó los carteles.",
  nuria:()=>L_("nuria_ig")?"El 17/10/2024, @foto.valls la citó en secreto para el día 19.":L_("viva")?"Alguien la fotografiaba a escondidas en octubre de 2024.":L_("falsa")?"Alguien se hizo pasar por ella en Instagram (@nuria.c.p).":L_("quien")?"Prima de Alba. Desaparecida el 19/10/2024.":"Desaparecida el 19/10/2024. Caso archivado."};
 const SUSV={pujol:"lector",rosa:"quien",eric:"rosa_sabe"};
-function refreshExp(){const w=OS.wins.exp;if(!w)return;const b=$(".exp",w);const tabs=[["dil","Diligencia"],["docs","Documentos"],["sus","Personas"],["tec","Revelado"],["final","Hoja final"]];
+function refreshExp(){const w=OS.wins.exp;if(!w)return;const b=$(".exp",w);const tabs=[["dil","Diligencia"],["docs","Documentos"],["sus","Personas"],["cron","Cronología"],["tec","Revelado"],["final","Hoja final"]];
  const q=cur();let html=`<div class="exptabs">${tabs.map(([k,n])=>`<span class="${EXP_TAB===k?"on":""}" data-t="${k}">${n}${k==="docs"&&S.docs.length?` (${S.docs.length})`:""}${k==="final"&&!S.flags.final?" 🔒":""}</span>`).join("")}<em>Cap. ${S.ch||1}/${NCH} · ${DAYCLOCK[S.ch||1]}</em></div><div class="expb">`;
  if(EXP_TAB==="dil"){if(!S.started)html+=`<div class="empty">Preséntate a la sargento en el chat para empezar.</div>`;
   else if(q){q._h=q._h||0;const fb=S.fb;const got=(S.got[q.id]||[]).length;
@@ -2295,12 +2344,13 @@ function refreshExp(){const w=OS.wins.exp;if(!w)return;const b=$(".exp",w);const
  if(EXP_TAB==="sus"){html+=["pol","pujol","iker","eric","rosa","montse","sergi"].filter(k=>!SUSV[k]||L_(SUSV[k])||(k==="pujol"&&L_("pujol"))).map(k=>{const t=SUS[k]();return `<div class="sus2"><img src="${IMG(PEOPLE[k].img)}"><div><b>${PEOPLE[k].n}</b><small>${PEOPLE[k].d}</small>${t?`<p>${esc(t)}</p>`:`<p class="mut">Sin datos todavía.</p>`}</div></div>`}).join("")+
   `<div class="sus2"><img src="${IMG("01_alba")}"><div><b>Alba Serra Puig</b><small>${PEOPLE.alba.d}</small><p>Vista por última vez: viernes 20/11.${S.log.includes("unlock")?" Buscaba a su prima Núria en las masías privadas.":""}</p></div></div>`+
   `<div class="sus2"><img src="${IMG("06_nuria")}"><div><b>Núria Casals Puig</b><small>26 años en 2024.</small><p>${esc(SUS.nuria())}</p></div></div>`}
+ if(EXP_TAB==="cron")html+=cronHTML();
  if(EXP_TAB==="tec")html+=`<p class="mut">Técnicas de revelado que has usado en la investigación.</p><div class="tech2 ${S.cb.length===6?"on":""}"><b>⌂ Cases Buides · ${S.cb.length}/6</b><p class="mut">Fotos del proyecto de Alba escondidas por el portátil. Ábrelas para encontrarlas.</p></div>`+Object.keys(LESSON).map(k=>`<div class="tech2 ${S.learned[k]?"on":""}"><b>${S.learned[k]?"✓":"○"} ${LESSON[k][0].replace("📸 Has ","").replace(/^./,c=>c.toUpperCase())}</b>${S.learned[k]?`<p>${LESSON[k][1]}</p>`:`<p class="mut">Sin descubrir.</p>`}</div>`).join("");
  if(EXP_TAB==="final"){if(!S.flags.final)html+=`<div class="empty">🔒 La hoja final se abre al terminar el último capítulo.</div>`;
   else html+=`<div class="solf2">${FINAL.map(f=>`<label>${f.l}<select data-s="${f.k}"><option>—</option>${f.o.map(o=>`<option>${esc(o)}</option>`).join("")}</select></label>`).join("")}<h3>Reconstruye la noche del viernes 20</h3>${TL.map(t=>`<label>${t.l}<select data-tl="${t.k}"><option>—</option>${TLO.map(o=>`<option>${o}</option>`).join("")}</select></label>`).join("")}<button class="btn pri big" data-send>⚖️ Enviar al juez</button></div>`}
  b.innerHTML=html+`</div>`;
  $$("[data-t]",b).forEach(e=>e.onclick=()=>{EXP_TAB=e.dataset.t;refreshExp()});
- const an=$("[data-an]",b),inp=$("[data-in]",b);if(an){an.onclick=()=>answer(inp.value);inp.onkeydown=ev=>{SND.fx.key();if(ev.key==="Enter")answer(inp.value)};setTimeout(()=>inp.focus(),30)}
+ const an=$("[data-an]",b),inp=$("[data-in]",b);if(an){an.onclick=()=>answer(inp.value);inp.onkeydown=ev=>{SND.fx.key();if(ev.key==="Enter")answer(inp.value)};if(!TOUCH)setTimeout(()=>{const a=document.activeElement;if(!a||!/INPUT|SELECT|TEXTAREA/.test(a.tagName))inp.focus()},30)}
  $$("[data-stm]",b).forEach(e=>e.onclick=()=>{S.sel=+e.dataset.stm;SND.fx.click();refreshExp()});
  $$("[data-pk]",b).forEach(e=>e.onclick=()=>pickOpt(+e.dataset.pk));
  $$("[data-gc]",b).forEach(e=>e.onclick=()=>{const g=S.gr[q.id]=S.gr[q.id]||[];g[+e.dataset.gc]=g[+e.dataset.gc]?0:1;SND.fx.click();refreshExp()});
@@ -2314,7 +2364,7 @@ function refreshExp(){const w=OS.wins.exp;if(!w)return;const b=$(".exp",w);const
  $$("[data-dn]",b).forEach(e=>e.onclick=()=>{const o=S.ord[q.id],i=+e.dataset.dn;[o[i+1],o[i]]=[o[i],o[i+1]];SND.fx.click();refreshExp()});
  const ook=$("[data-ook]",b);if(ook)ook.onclick=checkOrder;
  const iv=$("[data-iv]",b);if(iv)iv.onclick=()=>{const v=$("[data-ev]",b).value;if(v)interrogate(v)};
- const hi=$("[data-hi]",b);if(hi)hi.onclick=()=>{q._h++;if(S.mode!=="historia")S.hints++;refreshExp()};
+ const hi=$("[data-hi]",b);if(hi)hi.onclick=()=>{q._h++;if(S.mode!=="historia"){if(S.freeh>0)S.freeh--;else S.hints++}refreshExp()};
  $$("[data-doc]",b).forEach(e=>e.onclick=()=>openDoc(e.dataset.doc));
  const sb=$("[data-send]",b);if(sb)sb.onclick=()=>{const v={};$$("[data-s]",b).forEach(s=>v[s.dataset.s]=s.value);const tl={};$$("[data-tl]",b).forEach(s=>tl[s.dataset.tl]=s.value);if(Object.values(v).includes("—")||Object.values(tl).includes("—"))return notify({icon:"exp",title:"Hoja final",text:"Te falta algo por rellenar."});ENDING.judge(v,tl)}}
 function openDoc(k){const d=DOCS[k];const b=h("div",{class:"paperdoc"},`<div class="pd">${d.img?`<img src="${IMG(d.img)}">`:""}<div class="pdh"><b>${esc(d.t)}</b><small>${esc(d.sub)}</small></div>${d.html?`<div class="pdhtml">${d.body}</div>`:"<pre></pre>"}</div>`);if(!d.html)$("pre",b).textContent=d.body;if(SUBON()&&DOCS_ES[k]){const t=h("div",{class:"trbox"});t.innerHTML=`<b>🌐 Traducción</b>${esc(DOCS_ES[k])}`;$(".pd",b).appendChild(t)}
@@ -2333,7 +2383,7 @@ const RIGHT={culpable:"Sergi Valls",falsa:"Sergi Valls",cubre:"Montse Puig",luga
 const TL=[{k:"t1",l:"Alba sigue en Foto Valls y le hace una foto a Sergi",r:"20:47"},{k:"t2",l:"Sergi falsifica la hora de entrega",r:"20:49"},{k:"t3",l:"Alguien borra el vídeo desde el móvil de Alba",r:"21:10"},{k:"t4",l:"Última señal del móvil de Alba",r:"21:12"},{k:"t5",l:"Pol llama al timbre y Montse le abre sola",r:"23:20"},{k:"t6",l:"Sergi llama a Montse para pedirle la coartada",r:"23:58"}];
 const TLO=["19:45","20:47","20:49","20:52","21:00","21:10","21:12","21:44","22:31","23:20","23:58"];
 const ENDING={
- judge(v,tl){S.ended=true;S.v=v;clearSave();const ks=Object.keys(RIGHT);const okk=ks.filter(k=>v[k]===RIGHT[k]).length;const okt=TL.filter(t=>tl[t.k]===t.r).length;S.score=[okk,okt];const nuriaOK=v.nuria===RIGHT.nuria;
+ judge(v,tl){S.ended=true;S.v=v;const ks=Object.keys(RIGHT);const okk=ks.filter(k=>v[k]===RIGHT[k]).length;const okt=TL.filter(t=>tl[t.k]===t.r).length;S.score=[okk,okt];const nuriaOK=v.nuria===RIGHT.nuria;
   const good=v.culpable===RIGHT.culpable&&v.lugar===RIGHT.lugar;
   if(good)return OP.start(nuriaOK);
   else if(v.culpable===RIGHT.culpable)say(["Detenemos a Sergi. No dice ni una palabra.","Y en el sitio que me has dicho no hay nadie. Seguimos buscando a ciegas."],()=>later(3000,()=>ENDING.show("late")));
@@ -2349,7 +2399,7 @@ const ENDING={
   :kind==="late"?["Sergi Valls fue detenido, pero no habló.","Sin saber dónde buscar, los equipos tardaron cuatro días más en llegar a Mas Rovira.","Alba sobrevivió. Por muy poco.","Te faltó una pieza: el lugar."]
   :["El caso de Alba Serra no se resolvió.","Sergi Valls siguió abriendo su laboratorio cada mañana. Siguió llevando flores a casa de Montse.","Te equivocaste de culpable."];
   const rank=kind==="good"&&okk===6&&okt>=5&&S.hints<=10?"INSPECTOR/A":kind==="good"?"SARGENTO":"AGENTE EN PRÁCTICAS";
-  e.innerHTML=`<div class="in">${L.map(l=>`<div class="ln">${l}</div>`).join("")}<div class="ln big">ALBA <span>NO CONTESTA</span></div><div class="ln stats">HOJA FINAL: ${okk}/6 · CRONOLOGÍA: ${okt}/6 · PISTAS: ${S.hints} · ERRORES: ${S.wrong} · REVELADOS: ${Object.keys(S.learned).length}/4 · TIEMPO: ${Math.floor(sec/60)} min<br>AGENTE: ${esc(S.name.toUpperCase())} · RANGO: ${rank}</div><div class="ln stats">Un juego de Marc Fernández González</div><div class="ln crd"><div class="crs">${["01_alba","05_montse","03_pol","02_iker","55_jordi_pujol","59_eric","57_rosa","04_sergi","06_nuria"].map(x=>`<img src="${IMG(x)}">`).join("")}</div><p>Alba no contesta</p><small>Historia, diseño y dirección</small><b>Marc Fernández González</b><small>Cases Buides encontradas: ${S.cb.length}/6</small></div><div class="ln btns"><button data-again>Jugar otra vez</button></div></div>`;
+  e.innerHTML=`<div class="in">${L.map(l=>`<div class="ln">${l}</div>`).join("")}<div class="ln big">ALBA <span>NO CONTESTA</span></div><div class="ln stats">HOJA FINAL: ${okk}/6 · CRONOLOGÍA: ${okt}/6 · PISTAS: ${S.hints} · DEDUCCIONES: ${S.ded.length}/${DED.length} · ERRORES: ${S.wrong} · REVELADOS: ${Object.keys(S.learned).length}/4 · TIEMPO: ${Math.floor(sec/60)} min<br>AGENTE: ${esc(S.name.toUpperCase())} · RANGO: ${rank}</div><div class="ln stats">Un juego de Marc Fernández González</div><div class="ln crd"><div class="crs">${["01_alba","05_montse","03_pol","02_iker","55_jordi_pujol","59_eric","57_rosa","04_sergi","06_nuria"].map(x=>`<img src="${IMG(x)}">`).join("")}</div><p>Alba no contesta</p><small>Historia, diseño y dirección</small><b>Marc Fernández González</b><small>Cases Buides encontradas: ${S.cb.length}/6</small></div><div class="ln btns"><button data-again>Jugar otra vez</button></div></div>`;
   $("[data-again]",e).onclick=()=>location.reload();$$(".ln",e).forEach((l,i)=>setTimeout(()=>{l.classList.add("show");l.style.opacity=1;l.scrollIntoView({behavior:"smooth",block:"center"})},800+i*3200));if(kind==="good")SND.fx.win();else SND.fx.thud()}
 };
 
@@ -2372,7 +2422,7 @@ const OP={left:75,tick:null,i:0,nuriaOK:false,
   say(["Faros en el camino. Es la Kangoo.","Ha llegado antes que nosotros.",{pause:1500},"…","Ha abierto la bodega y ha salido corriendo monte arriba al ver las luces.","Alba está viva. Pero él se ha escapado."],()=>later(3000,()=>EXP.epilogue("huida",()=>ENDING.show("huida",OP.nuriaOK))))}};
 ENDING.showHuida=function(nuriaOK){const e=$("#ending");e.style.display="block";const sec=Math.round((Date.now()-S.t0)/1000);const [okk,okt]=S.score;
  const L=[`<img src="${IMG("64_patrulla")}" class="endimg">`,"A las 23:20 del sábado 28, los Mossos entraron en Mas Rovira.","Alba Serra estaba en la bodega. Viva. Sergi había llegado tres minutos antes.","Sergi Valls huyó por el bosque. Lo detuvieron cuatro días después, en un área de servicio cerca de La Jonquera.",nuriaOK?"Detrás de la masía, junto al pozo, encontraron los restos de Núria Casals.":"Detrás de la masía, los perros marcaron un punto. Tardaron dos semanas en saber que era Núria.","Alba tardó meses en volver a coger una cámara.","Lo resolviste. Pero en la noche final te faltaron unos segundos."];
- e.innerHTML=`<div class="in">${L.map(l=>`<div class="ln">${l}</div>`).join("")}<div class="ln big">ALBA <span>NO CONTESTA</span></div><div class="ln stats">HOJA FINAL: ${okk}/6 · CRONOLOGÍA: ${okt}/6 · PISTAS: ${S.hints} · ERRORES: ${S.wrong} · TIEMPO: ${Math.floor(sec/60)} min<br>AGENTE: ${esc(S.name.toUpperCase())} · RANGO: CABO</div><div class="ln stats">Un juego de Marc Fernández González</div><div class="ln crd"><div class="crs">${["01_alba","05_montse","03_pol","02_iker","55_jordi_pujol","59_eric","57_rosa","04_sergi","06_nuria"].map(x=>`<img src="${IMG(x)}">`).join("")}</div><p>Alba no contesta</p><small>Historia, diseño y dirección</small><b>Marc Fernández González</b><small>Cases Buides encontradas: ${S.cb.length}/6</small></div><div class="ln btns"><button data-again>Jugar otra vez</button></div></div>`;
+ e.innerHTML=`<div class="in">${L.map(l=>`<div class="ln">${l}</div>`).join("")}<div class="ln big">ALBA <span>NO CONTESTA</span></div><div class="ln stats">HOJA FINAL: ${okk}/6 · CRONOLOGÍA: ${okt}/6 · PISTAS: ${S.hints} · DEDUCCIONES: ${S.ded.length}/${DED.length} · ERRORES: ${S.wrong} · TIEMPO: ${Math.floor(sec/60)} min<br>AGENTE: ${esc(S.name.toUpperCase())} · RANGO: CABO</div><div class="ln stats">Un juego de Marc Fernández González</div><div class="ln crd"><div class="crs">${["01_alba","05_montse","03_pol","02_iker","55_jordi_pujol","59_eric","57_rosa","04_sergi","06_nuria"].map(x=>`<img src="${IMG(x)}">`).join("")}</div><p>Alba no contesta</p><small>Historia, diseño y dirección</small><b>Marc Fernández González</b><small>Cases Buides encontradas: ${S.cb.length}/6</small></div><div class="ln btns"><button data-again>Jugar otra vez</button></div></div>`;
  $("[data-again]",e).onclick=()=>location.reload();$$(".ln",e).forEach((l,i)=>setTimeout(()=>{l.classList.add("show");l.style.opacity=1;l.scrollIntoView({behavior:"smooth",block:"center"})},800+i*3200));SND.fx.thud()};
 
 // ---------- GUARDADO ----------
@@ -2572,6 +2622,7 @@ function boot(){const b=$("#boot");b.className="menu";S.mode="detective";
   <nav class="mnav">
    ${loadSave()?`<button data-m="cont"><i>▶</i>Continuar · <b>Cap. ${loadSave().ch||1} · diligencia ${(loadSave().step||0)+1}</b></button>`:""}
    <button data-m="new"><i>01</i>Nueva investigación</button>
+   ${Object.keys(caps()).length?`<button data-m="caps"><i>◷</i>Capítulos</button>`:""}
    <button data-m="how"><i>02</i>Cómo se juega</button>
    <button data-m="mode"><i>03</i>Dificultad: <b data-mode>Detective</b></button>
    <button data-m="snd"><i>04</i>Sonido: <b data-snd>Sí</b></button>
@@ -2599,9 +2650,10 @@ function boot(){const b=$("#boot");b.className="menu";S.mode="detective";
  const choose=(title,desc,opts,set)=>{modal(`<h2>${title}</h2><p class="mmut">${desc}</p><div class="mch">${opts.map(o=>`<button data-ch="${o.k}" class="${o.on?"on":""}"><b>${o.n}</b><span>${o.d}</span></button>`).join("")}</div>`);$$("[data-ch]",b).forEach(x=>x.onclick=()=>{SND.fx.click();set(x.dataset.ch);$$("[data-ch]",b).forEach(y=>y.classList.toggle("on",y===x));setTimeout(()=>$("[data-modal]",b).classList.remove("on"),250)})};
  const MODES={historia:["Historia","Pistas gratis. Para disfrutar del caso sin presión."],detective:["Detective","Las pistas cuentan en tu puntuación final."],inspector:["Inspector","Sin pistas. Solo tú, el portátil y la sargento."]};
  const menu=a=>{
-  if(a==="new"){clearSave();return startGame()}
+  if(a==="new"){const go=()=>{clearSave();startGame()};if(!loadSave())return go();modal(`<h2>Tienes una partida a medias</h2><p class="mmut">Si empiezas otra, perderás la que tienes en el capítulo ${loadSave().ch||1}.</p><div class="mch"><button data-yes><b>Empezar de nuevo</b><span>Se borra la partida guardada.</span></button></div>`);$("[data-yes]",b).onclick=()=>{$("[data-modal]",b).classList.remove("on");go()};return}
+  if(a==="caps"){const c=caps();modal(`<h2>Capítulos</h2><p class="mmut">Empieza desde cualquiera al que hayas llegado. Tu partida actual se sustituirá.</p><div class="capg">${Object.keys(c).map(Number).sort((x,y)=>x-y).map(n=>`<button data-cap="${n}"><img src="${IMG(n>9?"64_patrulla":CHIMG[n])}" alt=""><span><b>${n>9?"Hoja final":n+" · "+esc(CHAP[n].n)}</b><small>${n>9?"Prueba otro final":esc(CHAP[n].sub)}</small></span></button>`).join("")}</div>`);$$("[data-cap]",b).forEach(x=>x.onclick=()=>{$("[data-modal]",b).classList.remove("on");startGame(caps()[x.dataset.cap])});return}
   if(a==="cont")return startGame(loadSave());
-  if(a==="how")return modal(`<h2>Cómo se juega</h2><ol><li><b>Abre el portátil de Alba.</b> Fotos, WhatsApp, correo, notas, archivos y navegador: todo es una pista… o no.</li><li><b>La sargento Vidal</b> te habla por el chat de la derecha.</li><li><b>El Expediente</b> (icono azul del Dock) te marca la <b>diligencia en curso</b>: una cosa a la vez. Puedes contestar allí o en el chat.</li><li>Nueve capítulos y ocho sospechosos. Declaraciones, informes, registros… <b>todos mienten en algo</b>, y nadie es lo que parece hasta el final.</li><li>Busca de verdad: notificaciones antiguas, copias de seguridad, redes Wi-Fi, mensajes borrados, contraseñas escondidas en notas.</li><li><b>Interrogatorios:</b> elige la frase que miente y la prueba que la contradice. ¡Contradicción!</li><li>La partida <b>se guarda sola</b>: usa «Continuar» en el menú.</li><li>Los mensajes de Alba están en catalán; los <b>subtítulos</b> en castellano se activan en el menú.</li><li><b>Revela las fotos:</b> exposición, contraste, niveles, canales, invertir… y la lupa. Hay cosas que solo se ven así.</li><li><b>📎 Enviar a Vidal</b> cualquier foto que te parezca importante.</li><li>Al final, rellena la <b>hoja del juez</b>. Hay varios finales.</li></ol>`);
+  if(a==="how")return modal(`<h2>Cómo se juega</h2><ol><li><b>Abre el portátil de Alba.</b> Fotos, WhatsApp, correo, notas, archivos y navegador: todo es una pista… o no.</li><li><b>La sargento Vidal</b> te habla por el chat de la derecha.</li><li><b>El Expediente</b> (icono azul del Dock) te marca la <b>diligencia en curso</b>: una cosa a la vez. Puedes contestar allí o en el chat.</li><li>Nueve capítulos y ocho sospechosos. Declaraciones, informes, registros… <b>todos mienten en algo</b>, y nadie es lo que parece hasta el final.</li><li>Busca de verdad: notificaciones antiguas, copias de seguridad, redes Wi-Fi, mensajes borrados, contraseñas escondidas en notas.</li><li><b>Interrogatorios:</b> elige la frase que miente y la prueba que la contradice. ¡Contradicción!</li><li><b>El corcho</b> (en el Dock): une dos pruebas relacionadas. Cada tres deducciones ganas una pista gratis.</li><li>La partida <b>se guarda sola</b>: usa «Continuar» en el menú.</li><li>Los mensajes de Alba están en catalán; los <b>subtítulos</b> en castellano se activan en el menú.</li><li><b>Revela las fotos:</b> exposición, contraste, niveles, canales, invertir… y la lupa. Hay cosas que solo se ven así.</li><li><b>📎 Enviar a Vidal</b> cualquier foto que te parezca importante.</li><li>Al final, rellena la <b>hoja del juez</b>. Hay varios finales.</li></ol>`);
   if(a==="mode")return choose("Dificultad","Elige cómo quieres jugar.",Object.entries(MODES).map(([k,[n,d]])=>({k,n,d,on:S.mode===k})),k=>{S.mode=k;$("[data-mode]",b).textContent=MODES[k][0]});
   if(a==="sub")return choose("Subtítulos del catalán","Los WhatsApp, notas, correos e Instagram de Alba están en catalán, como en la vida real.",[{k:"si",n:"Sí",d:"Traducción al castellano debajo de cada mensaje, nota, documento e imagen con texto.",on:S.subs!==false},{k:"no",n:"No",d:"Todo en el idioma original, sin traducir.",on:S.subs===false}],k=>{S.subs=k==="si";$("[data-sub]",b).textContent=k==="si"?"Sí":"No"});
   if(a==="snd")return choose("Sonido","Música, notificaciones y efectos.",[{k:"si",n:"Sí",d:"Recomendado, mejor con auriculares.",on:!SND.muted},{k:"no",n:"No",d:"Sin ningún sonido.",on:!!SND.muted}],k=>{if((k==="no")!==!!SND.muted)SND.toggleMute();$("[data-snd]",b).textContent=k==="si"?"Sí":"No"});
@@ -2613,9 +2665,139 @@ function boot(){const b=$("#boot");b.className="menu";S.mode="detective";
   const L=["MOSSOS D'ESQUADRA · UNITAT D'INVESTIGACIÓ","EXPEDIENTE 2611/VCB · DESAPARICIÓN","","Persona: ALBA SERRA PUIG, 19 años","Vista por última vez: viernes 20/11/2026","Días transcurridos: 6","","Material: portátil personal (entregado por la madre)","Analista asignado: tú","","Vallcorba · jueves 26 de noviembre · 19:40"];
   let i=0;const pre=$("pre",t);const step=()=>{if(i<L.length){pre.textContent+=L[i++]+"\n";SND.fx.key();setTimeout(step,i===L.length?1400:230)}else{t.classList.add("out");setTimeout(()=>t.remove(),900);b.style.opacity=0;setTimeout(()=>b.remove(),1000);
    SND.fx.boot();S.t0=Date.now();buildDesktop();$("#rsbar").innerHTML=`<span>MOSSOS D'ESQUADRA · UNITAT D'INVESTIGACIÓ</span><span>EXP. 2611/VCB · ALBA SERRA PUIG</span><span>MODO: ${MODES[S.mode][0].toUpperCase()}</span><span class="grow"></span><span class="rec">ANÁLISIS EN CURSO</span>`;
-   if(sv)resumeGame(sv);else GAME.start();setTimeout(()=>$("#blin input").focus(),2000)}};setTimeout(step,500)}
+   if(sv)resumeGame(sv);else GAME.start();setTimeout(()=>$("#blin input").focus(),2000)}};setTimeout(step,500)};
+ let gc=null;try{gc=sessionStorage.getItem("alba_cap");sessionStorage.removeItem("alba_cap")}catch(e){}
+ if(gc&&caps()[gc])startGame(caps()[gc]);
 }
+// ===================== EL CORCHO: une dos pruebas y saca una deducción =====================
+S.ded=S.ded||[];S.freeh=S.freeh||0;
+const CARDS=[
+ {id:"mama",t:"Pentax: regalo del abuelo",img:"08_espejo",r:"login"},
+ {id:"senal",t:"Última señal del móvil · 21:12",ic:"📡",r:"senal"},
+ {id:"bar",t:"Pol en el bar La Penya · 21:06",img:"21_pol_bar",r:"polbar"},
+ {id:"polm",t:"Pol vio a Montse sola · 23:20",img:"03_pol",r:"i_pol"},
+ {id:"noche",t:"15/11, 23 h: «algo largo y enrollado»",ic:"🌙",r:"furgo"},
+ {id:"kang",t:"Kangoo sin matrícula legible · 21:31",ic:"🚐",r:"lector"},
+ {id:"kpuj",t:"Kangoo de Pujol · 21:38",img:"56_furgo_pujol",r:"lector"},
+ {id:"deuda",t:"Iker debe 1.200 € a Sergi",img:"23_ticket_apuestas",r:"i_iker"},
+ {id:"perdon",t:"Lunes 23: Sergi perdona la deuda",img:"04_sergi",r:"i_iker"},
+ {id:"falla",t:"«Núria» falla la pregunta de la Pentax",ic:"💬",r:"falsa"},
+ {id:"anden",t:"Foto robada del andén · 14/10/2024",img:"61_nuria_anden",r:"viva"},
+ {id:"cita",t:"Cita con «Núria»: 21:00, parada del bus",ic:"🚏",r:"cita"},
+ {id:"eric",t:"Èric espera en la parada · 21:03",img:"62_eric_cctv",r:"eric_parada"},
+ {id:"s5",t:"Èric tenía un Galaxy S5",img:"59_eric",r:"eric_s5"},
+ {id:"casa",t:"@nuria.c.p escribe desde casa de Alba",img:"36_ventana",r:"ip"},
+ {id:"novio",t:"Montse sale con Sergi",img:"05_montse",r:"pareja"},
+ {id:"llama",t:"Sergi llama a Montse · 23:58",ic:"☎️",r:"coartada"},
+ {id:"oscura",t:"Alba sigue en la tienda · 20:47",img:"15_mostrador",r:"lab"},
+ {id:"ficha",t:"Entrega modificada · 20:49",ic:"🖥️",r:"pantalla"},
+ {id:"borra",t:"Vídeo borrado desde su móvil · 21:10",ic:"🗑️",r:"movil"},
+ {id:"f18",t:"Fotograma 18: 3482 NLZ",img:"19_fotograma18",r:"matricula"},
+ {id:"mas",t:"Mas Rovira es de los Valls",img:"11_masia",r:"masia"},
+ {id:"bat",t:"Sergi dirigió las batidas de 2024",img:"34_sergi_2024",r:"por2024"},
+ {id:"cita24",t:"@foto.valls cita a Núria · 17/10/2024",img:"06_nuria",r:"nuria_ig"}];
+const DED=[
+ ["senal","bar","Pol no pudo ser","Treinta y tres minutos de carretera entre el bar y la última señal. Pol da miedo, pero a las 21:12 estaba en Terrassa."],
+ ["kang","kpuj","Una sigue a la otra","Dos Kangoos blancas con siete minutos de diferencia. En una carretera vacía, la segunda iba detrás de la primera."],
+ ["deuda","perdon","El precio del silencio","Nadie regala 1.200 € tres días después de una desaparición. Ese perdón compraba algo."],
+ ["mama","falla","Conoce la cámara, no la historia","Quien escribe como Núria ha visto la Pentax de cerca. Pero nadie le contó que era del abuelo."],
+ ["cita","eric","Un culpable a la hora en punto","A Èric también lo citaron. Alguien lo quería delante de esa cámara, a esa hora."],
+ ["anden","s5","Mismo modelo, no mismo móvil","Se vendieron millones de Galaxy S5. Que Èric tuviera uno no demuestra que hiciera la foto."],
+ ["casa","novio","Quién duerme en esa casa","Montse no usa Instagram. Si la cuenta escribe desde su casa de madrugada, hay que mirar quién se queda a dormir."],
+ ["polm","llama","La silla vacía","A las 23:20 Montse está sola. A las 23:58 Sergi la llama. No se llama por teléfono a quien tienes en el sofá."],
+ ["oscura","ficha","Dos minutos","Alba le hace la foto a las 20:47. A las 20:49 él ya está cambiando la hora de entrega. Tardó dos minutos en fabricarse una coartada."],
+ ["borra","senal","La misma mano","Vídeo borrado a las 21:10, móvil apagado a las 21:12. Quien borró el vídeo apagó el teléfono."],
+ ["kang","f18","La matrícula que tapaba el barro","3482 NLZ. La furgoneta que la C-17 no supo leer era la de Foto Valls."],
+ ["noche","f18","Lo que Alba fotografió","El hombre que descargaba aquello el 15 de noviembre está en el fotograma 18. Por eso alguien lo cortó del negativo."],
+ ["mas","bat","Nadie miró en su casa","Sergi dirigía la búsqueda de 2024 justo en la zona donde estaba su propia masía."],
+ ["anden","cita24","Primero la siguió, luego la citó","El 14 de octubre la fotografía a escondidas. El 17 la cita en secreto. El 19, Núria desaparece."]];
+const cardOn=c=>S.log.includes(c.r),CARD=id=>CARDS.find(c=>c.id===id);
+const dedReady=()=>DED.map((d,i)=>i).filter(i=>!S.ded.includes(i)&&cardOn(CARD(DED[i][0]))&&cardOn(CARD(DED[i][1])));
+let ckSel=null,ckMsg="";
+ICONS.corcho=`<svg viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="22" fill="#b98352"/><rect x="18" y="24" width="28" height="32" rx="2" fill="#fbf6ea" transform="rotate(-6 32 40)"/><rect x="54" y="46" width="28" height="32" rx="2" fill="#fbf6ea" transform="rotate(5 68 62)"/><path d="M32 28L68 50" stroke="#d0281e" stroke-width="4"/><circle cx="32" cy="28" r="6" fill="#ff453a"/><circle cx="68" cy="50" r="6" fill="#ff453a"/></svg>`;
+DOCK.splice(1,0,["corcho","Corcho","corcho"]);
+function appCorcho(){if(OS.wins.corcho)return focusWin("corcho");const b=h("div",{class:"ck"});createWin({key:"corcho",title:"Corcho · une las pruebas",w:960,h:640,body:b,app:"Corcho"});ckMsg="";ckSel=null;drawCk();if(window.ResizeObserver)new ResizeObserver(ckLines).observe(b)}
+function drawCk(){const w=OS.wins.corcho;if(!w)return;const b=$(".ck",w),top=$(".ckb",b)?$(".ckb",b).scrollTop:0,L=CARDS.filter(cardOn),rd=dedReady().length;
+ b.innerHTML=`<div class="ckh"><b>Deducciones ${S.ded.length}/${DED.length}</b><span>${rd?`Hay ${rd} ${rd===1?"conexión":"conexiones"} sin descubrir.`:"Sin conexiones nuevas por ahora. Sigue investigando."}</span><em>${S.freeh?`💡 ${S.freeh} ${S.freeh===1?"pista gratis":"pistas gratis"}`:"Cada 3 deducciones, una pista gratis"}</em></div>
+ <div class="ckm">${ckMsg||(L.length<2?"Aquí irán apareciendo las pruebas que consigas.":"Toca dos pruebas que creas que están relacionadas. Equivocarte no cuenta como error.")}</div>
+ <div class="ckb"><svg class="cks"></svg><div class="ckg">${L.map((c,i)=>`<button class="ckc ${ckSel===c.id?"on":""}" data-c="${c.id}" style="--r:${((i*37)%7)-3}deg">${c.img?`<img src="${IMG(c.img)}" alt="">`:`<i>${c.ic}</i>`}<span>${esc(c.t)}</span><u></u></button>`).join("")}</div>
+ ${S.ded.length?`<div class="ckl"><h3>Lo que has deducido</h3>${S.ded.slice().reverse().map(i=>`<div><b>${esc(DED[i][2])}</b>${esc(DED[i][3])}</div>`).join("")}</div>`:""}</div>`;
+ $(".ckb",b).scrollTop=top;$$("[data-c]",b).forEach(e=>e.onclick=()=>ckPick(e.dataset.c,e));ckLines()}
+function ckLines(){const w=OS.wins.corcho;if(!w)return;const b=$(".ck",w),sv=$(".cks",b),g=$(".ckg",b);if(!sv||!g)return;sv.setAttribute("width",g.offsetWidth);sv.setAttribute("height",g.offsetHeight);
+ const p=id=>{const e=$(`[data-c="${id}"]`,b);return e&&[e.offsetLeft+e.offsetWidth/2,e.offsetTop+7]};
+ sv.innerHTML=(PHONE()?S.ded.slice(-1):S.ded).map((i,k)=>{const a=p(DED[i][0]),c=p(DED[i][1]);if(!a||!c)return"";const my=Math.max(a[1],c[1])+16+(k%3)*7;return`<path d="M${a} Q${(a[0]+c[0])/2} ${my} ${c}" class="${ckNew===i?"nw":""}"/>`}).join("")}
+let ckNew=-1;
+function ckPick(id,el){SND.fx.click();if(!ckSel){ckSel=id;ckMsg="";return drawCk()}if(ckSel===id){ckSel=null;return drawCk()}
+ const a=ckSel;ckSel=null;const i=DED.findIndex(d=>(d[0]===a&&d[1]===id)||(d[1]===a&&d[0]===id));
+ if(i<0){SND.fx.bad();ckMsg=pick(["No veo la relación. Prueba con otra.","Por separado dicen algo. Juntas, no.","Eso no me lleva a ningún sitio."]);drawCk();const w=OS.wins.corcho;[a,id].forEach(x=>{const e=$(`[data-c="${x}"]`,w);e&&e.classList.add("no")});return}
+ if(S.ded.includes(i)){ckMsg=`<b>${esc(DED[i][2])}.</b> Eso ya lo habías deducido.`;return drawCk()}
+ S.ded.push(i);ckNew=i;(SND.fx.reveal||SND.fx.unlock)();ckMsg=`<b>${esc(DED[i][2])}.</b> ${esc(DED[i][3])}`;if(S.ded.length%3===0){S.freeh++;ckMsg+=` <b class="gr">+1 pista gratis 💡</b>`}
+ if(S.ded.length===DED.length&&!busyNow())say(["He visto tu corcho. No te has dejado ni un hilo.","Ojalá te hubiera tenido a mi lado en 2024."]);
+ drawCk();refreshExp();saveGame()}
+let ckSeen=0;function ckBadge(){const n=dedReady().length;setBadge("corcho",n);if(n>ckSeen&&!S.flags.ckTip&&S.started){S.flags.ckTip=1;notify({icon:"corcho",title:"Corcho",text:"Tienes dos pruebas que encajan. Únelas en el corcho y gana pistas gratis.",onclick:()=>openApp("corcho")})}ckSeen=n;drawCk()}
+openApp=(function(prev){return function(n,arg){if(n==="corcho"){GAME.ev("open:corcho");return appCorcho()}return prev(n,arg)}})(openApp);
+
+// ===================== CRONOLOGÍA DEL VIERNES 20 =====================
+const CRON=[["19:58","Alba avisa a Iker: «si no te contesto en una hora, llámame»","ultimo","al"],["20:24","Último mensaje de Alba","ultimo","al"],["20:44","Alba graba a Sergi a escondidas","orden","al"],["20:47","Alba le hace la foto oscura del mostrador","orden","al"],["20:49","Sergi cambia la hora de entrega","orden","se"],["20:52","Ticket de Foto Valls","orden","al"],
+ ["21:03","Èric llega a la parada del bus. Espera 16 minutos","eric_parada","er"],["21:06","Pol, en el bar La Penya de Terrassa","polbar","po"],["21:10","Alguien borra el vídeo desde el móvil de Alba","orden","se"],["21:12","Última señal del móvil de Alba","senal","al"],["21:31","Kangoo blanca sin matrícula legible, hacia el norte","lector","xx"],["21:38","Kangoo de Pujol, hacia el norte","lector","pu"],["21:47","Iker apuesta en L'As, en Sant Celoni","iker2144","ik"],["22:41","Pol sale del bar","polbar","po"],["23:20","Pol llama al timbre. Montse le abre sola","i_pol","po"],["23:24","Pol escribe: «estoy abajo de tu casa»","polcasa","po"],["23:58","Sergi llama a Montse","coartada","se"]];
+const CC={al:"#1f9d55",se:"#c0281e",er:"#7a4fd0",po:"#d07a1f",pu:"#5b6b2f",ik:"#1f6fc0",xx:"#777"};
+function cronHTML(){const L=CRON.filter(c=>S.log.includes(c[2]));return`<h3>Viernes 20 de noviembre, minuto a minuto</h3>${L.length?`<div class="cron">${L.map(c=>`<div style="--c:${CC[c[3]]}"><b>${c[0]}</b><span>${esc(c[1])}</span></div>`).join("")}</div>`:`<div class="empty">Se irá rellenando con cada hora que confirmes.</div>`}`}
+
+// ===================== SALA DE INTERROGATORIOS =====================
+const EVI={wa_pol:"47_pol_coche",notif_pol:"🔔",antenas:"📡",foto_pujol:"63_pujol_crida",citacio:"⚖️",lector:"56_furgo_pujol",wa_iker:"💬",banco:"23_ticket_apuestas",bizum:"💶",dm:"📱",anden:"61_nuria_anden",cctv_eric:"62_eric_cctv",meta:"🌐",conf_pol:"03_pol",llamadas:"☎️"};
+let ROOM=null;
+function openRoom(){const q=cur();if(ROOM||!q||q.kind!=="inter"||S.ended)return;ROOM={q:q.id,ev:null,line:"",sub:""};const o=h("div",{id:"room"});document.body.appendChild(o);SND.fx.thud();drawRoom()}
+function closeRoom(){if(!ROOM)return;ROOM=null;const o=$("#room");if(o){o.classList.add("out");setTimeout(()=>o.remove(),400)}}
+function drawRoom(){const o=$("#room");if(!ROOM||!o)return;const q=STEPS.find(x=>x.id===ROOM.q),live=cur()===q,p=PEOPLE[q.who],ri=Math.min(S.round[q.id]||0,q.rounds.length-1),r=q.rounds[ri],strk=S.strk[q.id]||0,wait=IBUSY||SOLVING||!live;const evTop=$(".rme",o)?$(".rme",o).scrollTop:0,evL=$(".rme",o)?$(".rme",o).scrollLeft:0;
+ o.innerHTML=`<div class="rmb" style="background-image:url(${IMG(p.img)})"></div><div class="rmi"><div class="rmh"><div><small>SALA DE INTERROGATORIOS</small><b>${esc(p.n)}</b></div><div class="rmr">${q.rounds.map((_,i)=>`<i class="${i<ri||!live?"ok":i===ri?"cu":""}"></i>`).join("")}<span>${live?`Ronda ${ri+1} de ${q.rounds.length}`:"Confiesa"}</span></div><button data-rx>${live?"Salir a mirar pruebas":"Cerrar"}</button></div>
+ <div class="rmf ${wait?"talk":""}"><img src="${IMG(p.img)}" alt=""><div class="rml">${ROOM.line?`<p>${esc(ROOM.line)}</p>${ROOM.sub?`<small>${esc(ROOM.sub)}</small>`:""}`:`<p>Escucha lo que dice. Una frase es mentira.</p>`}</div></div>
+ ${wait?"":`<div class="rmg"><div class="rms"><h4>1 · ¿Qué frase miente?</h4>${r.st.map((x,i)=>`<button class="${S.sel===i?"on":""}" data-rs="${i}">«${esc(x)}»${sub(x)}</button>`).join("")}</div>
+ <div class="rmev"><h4>2 · ¿Qué prueba lo desmonta?</h4><div class="rme">${EVID.filter(e=>has(e.req)).map(e=>{const v=EVI[e.id]||"📄";return`<button class="${ROOM.ev===e.id?"on":""}" data-re="${e.id}">${v.length>6?`<img src="${IMG(v)}" alt="">`:`<i>${v}</i>`}<span>${esc(e.t)}</span></button>`}).join("")}</div></div></div>
+ <div class="rmk"><span>${strk?"✗".repeat(strk)+" ":""}${strk&&S.mode!=="inspector"?"Al tercer fallo, Vidal te echa una mano.":""}</span><button data-ro ${S.sel!=null&&ROOM.ev?"":"disabled"}>⚡ ¡CONTRADICCIÓN!</button></div>`}</div>`;
+ const e=$(".rme",o);if(e){e.scrollTop=evTop;e.scrollLeft=evL}
+ $("[data-rx]",o).onclick=closeRoom;$$("[data-rs]",o).forEach(b=>b.onclick=()=>{S.sel=+b.dataset.rs;SND.fx.click();refreshExp()});$$("[data-re]",o).forEach(b=>b.onclick=()=>{ROOM.ev=b.dataset.re;SND.fx.click();drawRoom()});
+ const go=$("[data-ro]",o);if(go)go.onclick=()=>{const ev=ROOM.ev;ROOM.line="";interrogate(ev);if(ROOM&&S.sel==null)ROOM.ev=null;drawRoom()}}
+addMsg=(function(prev){return function(who,it){prev(who,it);if(ROOM&&!REPLAY&&who==="them"){if(typeof it==="string"){ROOM.line=it.replace(/\{name\}/g,S.name);ROOM.sub=SUBON()?trQuotes(it):""}drawRoom()}}})(addMsg);
+
+// ===================== EXPEDIENTE: nunca pierdas lo que estás escribiendo =====================
+S.fin=S.fin||{};
+refreshExp=(function(prev){return function(){const w=OS.wins.exp,b=w&&$(".exp",w);let k=null;
+ if(b){const i=$("[data-in]",b),e=$("[data-ev]",b);k={id:b.dataset.k,v:i&&i.value,foc:i&&document.activeElement===i,sel:i&&i.selectionStart,ev:e&&e.value,top:$(".expb",b)?$(".expb",b).scrollTop:0};$$("[data-s],[data-tl]",b).forEach(s=>{if(s.value!=="—")S.fin[s.dataset.s||s.dataset.tl]=s.value;else delete S.fin[s.dataset.s||s.dataset.tl]})}
+ prev();if(ROOM)drawRoom();if(!b)return;const q=cur(),id=EXP_TAB+"|"+(q?q.id:"fin");b.dataset.k=id;
+ if(k&&k.id===id){const i=$("[data-in]",b),e=$("[data-ev]",b);if(i&&k.v){i.value=k.v;if(k.foc){i.focus();try{i.setSelectionRange(k.sel,k.sel)}catch(x){}}}if(e&&k.ev)e.value=k.ev;$(".expb",b).scrollTop=k.top}
+ $$("[data-s],[data-tl]",b).forEach(s=>{const v=S.fin[s.dataset.s||s.dataset.tl];if(v)s.value=v});
+ const iv=$(".itv",b);if(iv&&!SOLVING&&!$(".goroom",b)){const g=h("button",{class:"btn pri big goroom"},"🚪 Entrar en la sala de interrogatorios");g.onclick=openRoom;iv.before(g)}
+ const hi=$("[data-hi]",b);if(hi&&S.freeh>0&&S.mode==="detective")hi.innerHTML+=` · <b>gratis (${S.freeh})</b>`;ckBadge()}})(refreshExp);
+EXP.step=(function(prev){return function(){prev.call(EXP);if(ROOM&&(!cur()||cur().id!==ROOM.q))setTimeout(closeRoom,1800);const q=cur();if(q&&q.kind==="inter"&&!ROOM&&S.stepT)setTimeout(()=>{if(cur()===q&&!busyNow())openRoom()},700)}})(EXP.step);
+EXP.board=(function(prev){return function(ch,next){closeRoom();prev(ch,next)}})(EXP.board);
+
+// ===================== CAPÍTULOS: vuelve al que quieras =====================
+const CAPKEY="alba_capitulos_v1";
+const caps=()=>{try{return JSON.parse(localStorage.getItem(CAPKEY)||"{}")}catch(e){return{}}};
+function snapCap(n){try{const o=JSON.parse(JSON.stringify(S));o.ended=false;o.elapsed=Date.now()-S.t0;o.hcount=STEPS.map(x=>x._h||0);o.chat=(o.chat||[]).slice(-90);const c=caps();c[n]=o;localStorage.setItem(CAPKEY,JSON.stringify(c))}catch(e){}}
+EXP.chapter=(function(prev){return function(n){prev.call(EXP,n);const t=setInterval(()=>{if(S.ch!==n||S.ended)return clearInterval(t);if(!Q.length&&!S.trans&&!SOLVING){clearInterval(t);if(cur()&&cur().ch===n)snapCap(n)}},400)}})(EXP.chapter);
+ENDING.judge=(function(prev){return function(v,tl){snapCap(10);prev.call(ENDING,v,tl)}})(ENDING.judge);
+const goCap=n=>{try{sessionStorage.setItem("alba_cap",n)}catch(e){}location.reload()};
+for(const k of["show","showHuida"])ENDING[k]=(function(prev){return function(...a){clearSave();try{localStorage.setItem("alba_fin","1")}catch(e){}prev.apply(ENDING,a);const b=$("#ending .btns");if(b&&!$("[data-fin]",b)){const f=h("button",{"data-fin":1},"Volver a la hoja final");f.onclick=()=>goCap(10);b.appendChild(f)}}})(ENDING[k]);
+
+// ===================== MÓVIL Y TÁCTIL =====================
+const PHONE=()=>innerWidth<=760||innerHeight<=480,TOUCH=matchMedia("(pointer:coarse)").matches;
+const phoneCls=()=>document.body.classList.toggle("phone",PHONE());phoneCls();addEventListener("resize",phoneCls);
+document.addEventListener("click",e=>{if(!TOUCH||!e.isTrusted)return;const r=e.target.closest(".row,.dicon");if(r)r.dispatchEvent(new MouseEvent("dblclick"))});
+function setChat(open){MOS.min=!open;const b=$("#bl");if(!b)return;b.classList.toggle("min",MOS.min);if(open){const d=$("#dock .di[data-app=vidal] .badge");if(d)setBadge("vidal",0);$("#blmsgs").scrollTop=1e6}}
+let vN=0;buildDesktop=(function(prev){return function(){prev();const d=h("div",{class:"di vd","data-app":"vidal","data-name":"Vidal"},ICONS.mossos+`<span class="badge"></span><span class="tip">Chat / portátil</span>`);d.onclick=()=>{SND.fx.click();vN=0;setChat(MOS.min)};$("#dock").prepend(d);if(S.flags.login&&PHONE())setChat(false)}})(buildDesktop);
+addMsg=(function(prev){return function(who,it){prev(who,it);if(who==="them"&&!REPLAY&&PHONE()&&MOS.min){vN++;setBadge("vidal",vN>9?"9+":vN)}}})(addMsg);
+createWin=(function(prev){return function(o){const w=prev(o);if(PHONE()&&S.flags.login)setChat(false);return w}})(createWin);
+GAME.ev=(function(prev){return function(e){prev.call(GAME,e);if(e==="login"&&PHONE())setTimeout(()=>{setChat(false);appExp("dil")},2600)}})(GAME.ev);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(ROOM)return closeRoom();let b=null,z=0;for(const k in OS.wins){const w=OS.wins[k];if(w.style.display!=="none"&&+w.style.zIndex>z){z=+w.style.zIndex;b=k}}if(b&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))closeWin(b)}});
+// visor de fotos con los dedos: un dedo mueve (o lupa), dos dedos amplían
+function touchPic(pic,st,g){const P=new Map();let d0=0,s0=1,last=null;
+ pic.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;P.set(e.pointerId,e);last=[e.clientX,e.clientY];if(P.size===2){const[a,b]=[...P.values()];d0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);s0=g.get()[0]}if(g.lupa())lens(e)});
+ const lens=e=>st.dispatchEvent(new MouseEvent("mousemove",{clientX:e.clientX,clientY:e.clientY-70}));
+ pic.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,e);if(P.size===2){const[a,b]=[...P.values()];g.set(Math.max(1,Math.min(8,s0*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/d0)),0,0,1)}else if(g.lupa())lens(e);else{g.set(null,e.clientX-last[0],e.clientY-last[1]);last=[e.clientX,e.clientY]}});
+ const up=e=>{P.delete(e.pointerId);const r=[...P.values()][0];if(r)last=[r.clientX,r.clientY]};pic.addEventListener("pointerup",up);pic.addEventListener("pointercancel",up)}
+
 if(document.readyState==="complete")boot();else addEventListener("load",boot);
-window.__t={EXP,NOTIF,saveGame,loadSave,S,STEPS,startChapter,answer,interrogate,appExp,solve,GAME,cur,RIGHT,TL,openApp,openFile,maxWin,OS,busy:()=>(S.trans?1:0)+Q.length+(SOLVING?1:0)+(IBUSY?1:0),OP,refreshExp};
+window.__t={DED,CARDS,ckPick,openRoom,drawRoom,snapCap,caps,has,EVID,room:()=>ROOM,EXP,NOTIF,saveGame,loadSave,S,STEPS,startChapter,answer,interrogate,appExp,solve,GAME,cur,RIGHT,TL,openApp,openFile,maxWin,OS,busy:()=>(S.trans?1:0)+Q.length+(SOLVING?1:0)+(IBUSY?1:0),OP,refreshExp};
 
 }</script></body></html>
